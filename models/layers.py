@@ -1,0 +1,134 @@
+"""Node-wise channel fusion and graphlet attention."""
+from __future__ import annotations
+
+import math
+
+import torch
+from torch import nn
+from torch.nn import functional as F
+
+from config import Config
+from .orbits import NUM_RELATIONS, GraphOperators
+
+
+def projection(in_dim: int, config: Config, dropout: float) -> nn.Sequential:
+    layers = [nn.Dropout(dropout), nn.Linear(in_dim, config.hidden_dim)]
+    if config.normalization == "batch":
+        layers.append(nn.BatchNorm1d(config.hidden_dim))
+    elif config.normalization == "layer":
+        layers.append(nn.LayerNorm(config.hidden_dim))
+    if config.relu:
+        layers.append(nn.ReLU())
+    return nn.Sequential(*layers)
+
+
+class ChannelFusion(nn.Module):
+    """Mix hops 0 through K with node-specific attention."""
+
+    def __init__(self, width: int, channels: int):
+        super().__init__()
+        self.weights = nn.ParameterList([nn.Parameter(torch.empty(width, width)) for _ in range(channels)])
+        self.vectors = nn.ParameterList([nn.Parameter(torch.empty(width, 1)) for _ in range(channels)])
+        self.norms = nn.ModuleList([nn.LayerNorm(width) for _ in range(channels)])
+        self.interaction = nn.Parameter(torch.empty(channels, channels))
+        bound = 1 / math.sqrt(width)
+        for weight, vector in zip(self.weights, self.vectors):
+            nn.init.uniform_(weight, -bound, bound)
+            nn.init.uniform_(vector, -1, 1)
+        nn.init.uniform_(self.interaction, -1 / math.sqrt(channels), 1 / math.sqrt(channels))
+
+    def forward(self, hops: list[torch.Tensor]) -> torch.Tensor:
+        channels = [F.relu(x @ w) for x, w in zip(hops, self.weights)]
+        scores = torch.cat([norm(x) @ v for x, norm, v in
+                            zip(channels, self.norms, self.vectors)], dim=1)
+        weights = (scores.sigmoid() @ self.interaction / len(hops)).softmax(dim=1)
+        return len(hops) * (weights.unsqueeze(-1) * torch.stack(channels, dim=1)).sum(dim=1)
+
+
+class GraphLayer(nn.Module):
+    """Return the fused representation and the zero-hop input used in fusion."""
+
+    def __init__(self, in_dim: int, config: Config, *, cached=False):
+        super().__init__()
+        self.input = nn.Identity()
+        dropout = config.input_dropout
+        if config.pre_project:
+            self.input = projection(in_dim, config, dropout)
+            in_dim = config.hidden_dim
+            dropout = config.hidden_dropout
+        self.transforms = nn.ModuleList(
+            projection(in_dim, config, dropout) for _ in range(config.hops + 1)
+        )
+        self.bias = None if cached else nn.Parameter(torch.zeros(config.hops, in_dim))
+        self.fusion = ChannelFusion(config.hidden_dim, config.hops + 1)
+
+    def forward(self, x: torch.Tensor, adjacency: torch.Tensor, input_hops=()) -> tuple[torch.Tensor, torch.Tensor]:
+        if self.bias is None:
+            if len(input_hops) != len(self.transforms):
+                raise ValueError("Missing precomputed input hops")
+            hops = [layer(h) for layer, h in zip(self.transforms, input_hops)]
+        else:
+            x = self.input(x)
+            hops = [self.transforms[0](x)]
+            for i in range(1, len(self.transforms)):
+                x = torch.sparse.mm(adjacency, x) + self.bias[i - 1]
+                hops.append(self.transforms[i](x))
+        return self.fusion(hops), hops[0]
+
+
+class RouteAttention(nn.Module):
+    """Route between fused and zero-hop features, then add gated orbit messages."""
+
+    def __init__(self, hidden_dim: int, width: int, structure_encoding: str = "stats"):
+        super().__init__()
+        if structure_encoding not in ("none", "stats"):
+            raise ValueError(f"Unknown structure encoding: {structure_encoding}")
+        self.project = nn.Linear(hidden_dim, width, bias=False)
+        self.output = nn.Linear(width, hidden_dim, bias=False)
+        nn.init.zeros_(self.output.weight)
+        self.gate = nn.Linear(hidden_dim + width, hidden_dim)
+        self.gamma = nn.Parameter(torch.ones(NUM_RELATIONS, 1, width))
+        self.beta = nn.Parameter(torch.zeros(NUM_RELATIONS, 1, width))
+        self.prior = nn.Parameter(torch.zeros(NUM_RELATIONS, 1))
+        self.query = nn.Linear(width, width, bias=False)
+        self.key = nn.Linear(width, width, bias=False)
+        self.role = nn.Parameter(torch.zeros(NUM_RELATIONS, 1, width))
+        self.scale = nn.Parameter(torch.tensor(math.log2(NUM_RELATIONS)))
+        self.router = nn.Linear(3 * hidden_dim, 1)
+        nn.init.zeros_(self.router.weight)
+        nn.init.constant_(self.router.bias, -3.0)
+        # Shared across nodes and relations; zero output starts from the baseline.
+        self.structure_score = None
+        if structure_encoding == "stats":
+            self.structure_score = nn.Sequential(nn.Linear(4, width), nn.ReLU(), nn.Linear(width, 1))
+            nn.init.zeros_(self.structure_score[-1].weight)
+            nn.init.zeros_(self.structure_score[-1].bias)
+
+    def propagate(self, x: torch.Tensor, graph: GraphOperators) -> torch.Tensor:
+        # Restore the relation-major layout after multiplying only nonempty rows.
+        packed = graph.orbits(x) if isinstance(graph.orbits, nn.Module) else torch.mm(graph.orbits, x)
+        messages = x.new_zeros(graph.active.numel(), x.size(1))
+        messages.index_copy_(0, graph.positions, packed)
+        return messages.view(NUM_RELATIONS, x.size(0), -1)
+
+    def forward(self, hidden: torch.Tensor, own: torch.Tensor, zero: torch.Tensor,
+                graph: GraphOperators) -> torch.Tensor:
+        fraction = self.router(torch.cat((zero, hidden, hidden - zero), dim=1)).sigmoid()
+        base = torch.lerp(hidden, zero, fraction)
+
+        messages = self.propagate(self.project(own), graph)
+        # The query uses the original multi-hop representation, before routing.
+        query = F.normalize(self.query(self.project(hidden)), dim=-1, eps=1e-6)
+        active = graph.active
+        values = F.gelu(messages * self.gamma + self.beta)
+        keys = F.normalize(self.key(values) + self.role, dim=-1, eps=1e-6)
+        scores = self.prior + self.scale * (query.unsqueeze(0) * keys).sum(-1)
+        if self.structure_score is not None:
+            if graph.structure_stats is None:
+                raise ValueError("Relation structure statistics are required for stats encoding")
+            scores = scores + self.structure_score(graph.structure_stats).squeeze(-1)
+        scores = scores.masked_fill(~active, torch.finfo(scores.dtype).min)
+        weights = scores.softmax(dim=0) * active
+        context = (weights.unsqueeze(-1) * values).sum(dim=0)
+        gate = self.gate(torch.cat((base, context), dim=1)).sigmoid()
+        return base + gate * self.output(context)

@@ -1,0 +1,27 @@
+{
+  "source": "Pokec-SNAP-v1",
+  "original_linkx_features_verified": false,
+  "nodes": 1632803,
+  "directed_edges": 30622564,
+  "reordered_profiles": 1397059,
+  "missing_labels": 163,
+  "split_count": 5,
+  "index": "SNAP user_id - 1",
+  "regions": [
+    "banskobystricky kraj",
+    "bratislavsky kraj",
+    "kosicky kraj",
+    "nitriansky kraj",
+    "presovsky kraj",
+    "trenciansky kraj",
+    "trnavsky kraj",
+    "zilinsky kraj"
+  ],
+  "features": [
+    "5 z-scores: public, completion, age 1-100, last login month, registration month",
+    "8 region indicators (other or missing is all zero)",
+    "52 presence flags for profile fields 9-60 (1-based)"
+  ],
+  "missing_numeric": "mean imputed",
+  "sha256": "a41e822b9288a4d72bb4199fdf7cc05e21fa741f2b3b4c84578d779bf8d47a0e"
+}
