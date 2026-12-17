@@ -81,7 +81,7 @@ class RouteAttention(nn.Module):
 
     def __init__(self, hidden_dim: int, width: int, structure_encoding: str = "stats"):
         super().__init__()
-        if structure_encoding not in ("none", "stats"):
+        if structure_encoding not in ("none", "stats", "profile"):
             raise ValueError(f"Unknown structure encoding: {structure_encoding}")
         self.project = nn.Linear(hidden_dim, width, bias=False)
         self.output = nn.Linear(width, hidden_dim, bias=False)
@@ -103,6 +103,15 @@ class RouteAttention(nn.Module):
             self.structure_score = nn.Sequential(nn.Linear(4, width), nn.ReLU(), nn.Linear(width, 1))
             nn.init.zeros_(self.structure_score[-1].weight)
             nn.init.zeros_(self.structure_score[-1].bias)
+        self.profile = None
+        if structure_encoding == "profile":
+            self.profile = nn.Sequential(nn.Linear(NUM_RELATIONS * 4, width), nn.ReLU(),
+                                         nn.Linear(width, width), nn.ReLU())
+            self.profile_hidden = nn.Linear(4 + 2 * width, width)
+            self.profile_output = nn.Linear(width, 1)
+            nn.init.zeros_(self.profile_output.weight)
+            nn.init.zeros_(self.profile_output.bias)
+            self.structure_scale = nn.Parameter(torch.tensor(1.0))
 
     def propagate(self, x: torch.Tensor, graph: GraphOperators) -> torch.Tensor:
         # Restore the relation-major layout after multiplying only nonempty rows.
@@ -127,6 +136,19 @@ class RouteAttention(nn.Module):
             if graph.structure_stats is None:
                 raise ValueError("Relation structure statistics are required for stats encoding")
             scores = scores + self.structure_score(graph.structure_stats).squeeze(-1)
+        if self.profile is not None:
+            if graph.structure_stats is None:
+                raise ValueError("Relation structure statistics are required for profile encoding")
+            stats = graph.structure_stats
+            profile = self.profile(stats.permute(1, 0, 2).reshape(stats.size(1), -1))
+            # Split the first affine layer to avoid a large expanded concatenation.
+            weight = self.profile_hidden.weight
+            width = profile.size(-1)
+            encoded = (F.linear(stats, weight[:, :4], self.profile_hidden.bias)
+                       + F.linear(profile, weight[:, 4:4 + width]).unsqueeze(0)
+                       + F.linear(self.role, weight[:, 4 + width:]))
+            structural = self.profile_output(F.relu(encoded)).squeeze(-1)
+            scores = scores + self.structure_scale * structural.tanh()
         scores = scores.masked_fill(~active, torch.finfo(scores.dtype).min)
         weights = scores.softmax(dim=0) * active
         context = (weights.unsqueeze(-1) * values).sum(dim=0)

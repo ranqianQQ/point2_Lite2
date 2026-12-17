@@ -64,7 +64,7 @@ def read_graph(name, path):
                 return sp.csr_matrix(arrays, shape=tuple(graph[f"{key}_shape"]))
             adj = matrix("adj").tocoo()
             return matrix("attr").toarray(), graph["labels"], np.column_stack((adj.row, adj.col))
-        return graph["node_features"], graph["node_labels"], graph["edges"]
+        return graph["node_features"], np.asarray(graph["node_labels"]).reshape(-1), graph["edges"]
 
 
 def load_dataset(name: str, root: Path = ROOT / "data", *, device="cpu",
@@ -78,10 +78,10 @@ def load_dataset(name: str, root: Path = ROOT / "data", *, device="cpu",
 
     masks = load_masks(name, root, len(labels))
     features = features.to(device)
-    if structure_encoding not in ("none", "stats"):
+    if structure_encoding not in ("none", "stats", "profile"):
         raise ValueError(f"Unknown structure encoding: {structure_encoding}")
     ops = build_operators(edges, len(labels), name,
-                          structure_stats=structure_encoding == "stats").to(device)
+                          structure_stats=structure_encoding != "none").to(device)
     if config.cache_hops:
         hops = [features]
         for _ in range(config.hops):

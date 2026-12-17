@@ -3,3 +3,4 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 '@ | Set-Content -Encoding utf8 .gitignoredata/pokec_snap/pokec.mat
+data/pokec_snap/pokec.mat
