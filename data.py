@@ -8,7 +8,9 @@ import scipy.sparse as sp
 import torch
 from torch.nn import functional as F
 
-from config import CONFIGS, EDGE_ENCODINGS, ROOT, STRUCTURE_ENCODINGS, TABLE_ENCODINGS
+from config import (CONFIGS, EDGE_ENCODINGS, ROLE_PAIR_ENCODINGS, ROLE_POOL_ENCODINGS,
+                    ROLE_STAT_ENCODINGS, ROOT, STRUCTURE_ENCODINGS, STRUCTURE_V2_ENCODINGS,
+                    TABLE_ENCODINGS)
 from models.orbits import GraphOperators, build_operators
 
 
@@ -79,14 +81,21 @@ def load_dataset(name: str, root: Path = ROOT / "data", *, device="cpu",
     masks = load_masks(name, root, len(labels))
     if structure_encoding not in STRUCTURE_ENCODINGS:
         raise ValueError(f"Unknown structure encoding: {structure_encoding}")
-    if structure_encoding in EDGE_ENCODINGS or structure_encoding == "peers":
+    if structure_encoding in EDGE_ENCODINGS + ROLE_PAIR_ENCODINGS or structure_encoding == "peers":
         branch = "edge"
     elif structure_encoding in TABLE_ENCODINGS:
         branch = "table"
+    elif structure_encoding in ROLE_STAT_ENCODINGS:
+        branch = "role-stats"
+    elif structure_encoding in ROLE_POOL_ENCODINGS:
+        branch = "closure-features" if structure_encoding == "closure-feature" else "role-pool"
+    elif structure_encoding in STRUCTURE_V2_ENCODINGS:
+        branch = "structure"
     else:
         branch = "backbone" if structure_encoding == "backbone" else "orbits"
     use_stats = branch == "orbits" and structure_encoding != "none"
-    ops = build_operators(edges, len(labels), name, branch=branch, structure_stats=use_stats)
+    ops = build_operators(edges, len(labels), name, branch=branch, structure_stats=use_stats,
+                          structure_mode=structure_encoding if branch == "structure" else "")
     if structure_encoding == "peers":
         from models.peers import peer_features
         remote = peer_features(ops.extensions, features)

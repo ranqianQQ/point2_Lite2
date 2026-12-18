@@ -1,0 +1,156 @@
+/root/miniconda3/lib/python3.8/site-packages/scipy/sparse/_index.py:146: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+Prepared actor backbone in 0.80s
+actor backbone split=0 seed=42 val=0.3931 acc=0.3803 f1=0.3415 epoch=25/125 train=8.02s completed=1/10
+actor backbone split=1 seed=43 val=0.3697 acc=0.3803 f1=0.3468 epoch=29/129 train=8.06s completed=2/10
+actor backbone split=2 seed=44 val=0.3890 acc=0.3974 f1=0.3656 epoch=35/135 train=8.44s completed=3/10
+actor backbone split=3 seed=45 val=0.3762 acc=0.3579 f1=0.3369 epoch=45/145 train=9.05s completed=4/10
+actor backbone split=4 seed=46 val=0.3906 acc=0.3816 f1=0.3563 epoch=30/130 train=8.12s completed=5/10
+actor backbone split=5 seed=47 val=0.3853 acc=0.3592 f1=0.3462 epoch=52/152 train=9.54s completed=6/10
+actor backbone split=6 seed=48 val=0.3906 acc=0.3757 f1=0.3402 epoch=38/138 train=8.55s completed=7/10
+actor backbone split=7 seed=49 val=0.3956 acc=0.3664 f1=0.3422 epoch=32/132 train=8.27s completed=8/10
+actor backbone split=8 seed=50 val=0.3766 acc=0.3717 f1=0.3457 epoch=43/143 train=9.05s completed=9/10
+actor backbone split=9 seed=51 val=0.3865 acc=0.3849 f1=0.3536 epoch=33/133 train=8.50s completed=10/10
+Prepared actor stats in 16.17s
+actor stats split=0 seed=42 val=0.3951 acc=0.3829 f1=0.3501 epoch=26/126 train=43.09s completed=1/10
+actor stats split=1 seed=43 val=0.3660 acc=0.3763 f1=0.3440 epoch=28/128 train=43.87s completed=2/10
+actor stats split=2 seed=44 val=0.3906 acc=0.4013 f1=0.3709 epoch=34/134 train=45.81s completed=3/10
+actor stats split=3 seed=45 val=0.3775 acc=0.3592 f1=0.3413 epoch=44/144 train=49.24s completed=4/10
+actor stats split=4 seed=46 val=0.3910 acc=0.3730 f1=0.3523 epoch=31/131 train=44.79s completed=5/10
+actor stats split=5 seed=47 val=0.3857 acc=0.3776 f1=0.3627 epoch=42/142 train=48.45s completed=6/10
+actor stats split=6 seed=48 val=0.3910 acc=0.3796 f1=0.3451 epoch=38/138 train=47.07s completed=7/10
+actor stats split=7 seed=49 val=0.3984 acc=0.3671 f1=0.3420 epoch=31/131 train=44.90s completed=8/10
+actor stats split=8 seed=50 val=0.3775 acc=0.3763 f1=0.3522 epoch=41/141 train=48.09s completed=9/10
+actor stats split=9 seed=51 val=0.3873 acc=0.3822 f1=0.3563 epoch=33/133 train=46.31s completed=10/10
+Prepared actor closure in 11.41s
+actor closure split=0 seed=42 val=0.3923 acc=0.3803 f1=0.3420 epoch=24/124 train=9.41s completed=1/10
+actor closure split=1 seed=43 val=0.3655 acc=0.3724 f1=0.3407 epoch=28/128 train=9.71s completed=2/10
+actor closure split=2 seed=44 val=0.3873 acc=0.3921 f1=0.3619 epoch=37/137 train=10.41s completed=3/10
+actor closure split=3 seed=45 val=0.3762 acc=0.3526 f1=0.3300 epoch=39/139 train=10.52s completed=4/10
+actor closure split=4 seed=46 val=0.3882 acc=0.3770 f1=0.3568 epoch=32/132 train=10.00s completed=5/10
+actor closure split=5 seed=47 val=0.3840 acc=0.3836 f1=0.3676 epoch=35/135 train=10.14s completed=6/10
+actor closure split=6 seed=48 val=0.3886 acc=0.3770 f1=0.3461 epoch=38/138 train=10.53s completed=7/10
+actor closure split=7 seed=49 val=0.3993 acc=0.3671 f1=0.3456 epoch=31/131 train=10.05s completed=8/10
+actor closure split=8 seed=50 val=0.3742 acc=0.3717 f1=0.3408 epoch=30/130 train=9.89s completed=9/10
+actor closure split=9 seed=51 val=0.3877 acc=0.3789 f1=0.3515 epoch=34/134 train=10.18s completed=10/10
+Prepared actor dir-stat in 0.75s
+actor dir-stat split=0 seed=42 val=0.3898 acc=0.3737 f1=0.3388 epoch=26/126 train=9.51s completed=1/10
+actor dir-stat split=1 seed=43 val=0.3701 acc=0.3809 f1=0.3468 epoch=29/129 train=8.44s completed=2/10
+actor dir-stat split=2 seed=44 val=0.3902 acc=0.4013 f1=0.3692 epoch=35/135 train=6.08s completed=3/10
+actor dir-stat split=3 seed=45 val=0.3771 acc=0.3559 f1=0.3357 epoch=43/143 train=9.20s completed=4/10
+actor dir-stat split=4 seed=46 val=0.3914 acc=0.3743 f1=0.3495 epoch=31/131 train=10.35s completed=5/10
+actor dir-stat split=5 seed=47 val=0.3853 acc=0.3724 f1=0.3590 epoch=46/146 train=11.55s completed=6/10
+actor dir-stat split=6 seed=48 val=0.3927 acc=0.3763 f1=0.3432 epoch=40/140 train=10.96s completed=7/10
+actor dir-stat split=7 seed=49 val=0.3951 acc=0.3697 f1=0.3471 epoch=32/132 train=10.36s completed=8/10
+actor dir-stat split=8 seed=50 val=0.3783 acc=0.3711 f1=0.3465 epoch=42/142 train=11.26s completed=9/10
+actor dir-stat split=9 seed=51 val=0.3836 acc=0.3901 f1=0.3621 epoch=35/135 train=10.59s completed=10/10
+Prepared actor dir-prop in 0.37s
+actor dir-prop split=0 seed=42 val=0.3951 acc=0.3796 f1=0.3412 epoch=25/125 train=13.94s completed=1/10
+actor dir-prop split=1 seed=43 val=0.3701 acc=0.3822 f1=0.3486 epoch=30/130 train=14.42s completed=2/10
+actor dir-prop split=2 seed=44 val=0.3906 acc=0.3914 f1=0.3585 epoch=35/135 train=14.82s completed=3/10
+actor dir-prop split=3 seed=45 val=0.3771 acc=0.3533 f1=0.3286 epoch=38/138 train=15.50s completed=4/10
+actor dir-prop split=4 seed=46 val=0.3906 acc=0.3757 f1=0.3525 epoch=32/132 train=14.66s completed=5/10
+actor dir-prop split=5 seed=47 val=0.3882 acc=0.3697 f1=0.3588 epoch=44/144 train=15.74s completed=6/10
+actor dir-prop split=6 seed=48 val=0.3914 acc=0.3776 f1=0.3391 epoch=38/138 train=15.31s completed=7/10
+actor dir-prop split=7 seed=49 val=0.3980 acc=0.3638 f1=0.3397 epoch=34/134 train=14.61s completed=8/10
+actor dir-prop split=8 seed=50 val=0.3738 acc=0.3743 f1=0.3407 epoch=31/131 train=14.30s completed=9/10
+actor dir-prop split=9 seed=51 val=0.3845 acc=0.3855 f1=0.3553 epoch=33/133 train=14.70s completed=10/10
+Prepared actor dir-role in 0.75s
+actor dir-role split=0 seed=42 val=0.3923 acc=0.3849 f1=0.3531 epoch=27/127 train=14.29s completed=1/10
+actor dir-role split=1 seed=43 val=0.3676 acc=0.3743 f1=0.3421 epoch=28/128 train=14.31s completed=2/10
+actor dir-role split=2 seed=44 val=0.3919 acc=0.3947 f1=0.3609 epoch=34/134 train=14.91s completed=3/10
+actor dir-role split=3 seed=45 val=0.3787 acc=0.3507 f1=0.3271 epoch=37/137 train=15.24s completed=4/10
+actor dir-role split=4 seed=46 val=0.3919 acc=0.3717 f1=0.3478 epoch=31/131 train=14.37s completed=5/10
+actor dir-role split=5 seed=47 val=0.3886 acc=0.3730 f1=0.3627 epoch=45/145 train=15.78s completed=6/10
+actor dir-role split=6 seed=48 val=0.3910 acc=0.3757 f1=0.3429 epoch=40/140 train=15.09s completed=7/10
+actor dir-role split=7 seed=49 val=0.3964 acc=0.3651 f1=0.3409 epoch=35/135 train=14.58s completed=8/10
+actor dir-role split=8 seed=50 val=0.3742 acc=0.3704 f1=0.3451 epoch=43/143 train=15.37s completed=9/10
+actor dir-role split=9 seed=51 val=0.3836 acc=0.3908 f1=0.3630 epoch=35/135 train=14.61s completed=10/10
+Prepared actor dir-deg in 0.74s
+actor dir-deg split=0 seed=42 val=0.3910 acc=0.3763 f1=0.3380 epoch=25/125 train=9.54s completed=1/10
+actor dir-deg split=1 seed=43 val=0.3680 acc=0.3809 f1=0.3472 epoch=30/130 train=10.00s completed=2/10
+actor dir-deg split=2 seed=44 val=0.3902 acc=0.3961 f1=0.3656 epoch=36/136 train=10.35s completed=3/10
+actor dir-deg split=3 seed=45 val=0.3775 acc=0.3566 f1=0.3361 epoch=44/144 train=10.90s completed=4/10
+actor dir-deg split=4 seed=46 val=0.3919 acc=0.3757 f1=0.3519 epoch=31/131 train=10.03s completed=5/10
+actor dir-deg split=5 seed=47 val=0.3853 acc=0.3691 f1=0.3542 epoch=44/144 train=11.05s completed=6/10
+actor dir-deg split=6 seed=48 val=0.3923 acc=0.3724 f1=0.3395 epoch=40/140 train=10.74s completed=7/10
+actor dir-deg split=7 seed=49 val=0.3939 acc=0.3664 f1=0.3424 epoch=31/131 train=10.03s completed=8/10
+actor dir-deg split=8 seed=50 val=0.3771 acc=0.3750 f1=0.3495 epoch=42/142 train=10.87s completed=9/10
+actor dir-deg split=9 seed=51 val=0.3853 acc=0.3829 f1=0.3501 epoch=32/132 train=10.13s completed=10/10
+Prepared actor undir-stat in 2.48s
+actor undir-stat split=0 seed=42 val=0.3927 acc=0.3789 f1=0.3403 epoch=25/125 train=9.65s completed=1/10
+actor undir-stat split=1 seed=43 val=0.3701 acc=0.3803 f1=0.3475 epoch=28/128 train=9.77s completed=2/10
+actor undir-stat split=2 seed=44 val=0.3898 acc=0.3980 f1=0.3653 epoch=35/135 train=10.44s completed=3/10
+actor undir-stat split=3 seed=45 val=0.3762 acc=0.3572 f1=0.3359 epoch=41/141 train=10.88s completed=4/10
+actor undir-stat split=4 seed=46 val=0.3894 acc=0.3776 f1=0.3537 epoch=31/131 train=10.15s completed=5/10
+actor undir-stat split=5 seed=47 val=0.3857 acc=0.3697 f1=0.3518 epoch=49/149 train=11.56s completed=6/10
+actor undir-stat split=6 seed=48 val=0.3910 acc=0.3704 f1=0.3372 epoch=40/140 train=10.83s completed=7/10
+actor undir-stat split=7 seed=49 val=0.3968 acc=0.3658 f1=0.3425 epoch=32/132 train=10.15s completed=8/10
+actor undir-stat split=8 seed=50 val=0.3746 acc=0.3704 f1=0.3384 epoch=32/132 train=10.02s completed=9/10
+actor undir-stat split=9 seed=51 val=0.3836 acc=0.3901 f1=0.3626 epoch=35/135 train=10.39s completed=10/10
+Prepared actor dir-shuffle in 0.74s
+actor dir-shuffle split=0 seed=42 val=0.3960 acc=0.3829 f1=0.3438 epoch=25/125 train=9.62s completed=1/10
+actor dir-shuffle split=1 seed=43 val=0.3672 acc=0.3816 f1=0.3483 epoch=30/130 train=9.97s completed=2/10
+actor dir-shuffle split=2 seed=44 val=0.3919 acc=0.3928 f1=0.3628 epoch=37/137 train=10.57s completed=3/10
+actor dir-shuffle split=3 seed=45 val=0.3758 acc=0.3566 f1=0.3326 epoch=34/134 train=10.39s completed=4/10
+actor dir-shuffle split=4 seed=46 val=0.3923 acc=0.3789 f1=0.3553 epoch=31/131 train=10.08s completed=5/10
+actor dir-shuffle split=5 seed=47 val=0.3840 acc=0.3842 f1=0.3649 epoch=39/139 train=9.57s completed=6/10
+actor dir-shuffle split=6 seed=48 val=0.3919 acc=0.3684 f1=0.3338 epoch=40/140 train=6.21s completed=7/10
+actor dir-shuffle split=7 seed=49 val=0.3951 acc=0.3664 f1=0.3369 epoch=27/127 train=7.63s completed=8/10
+actor dir-shuffle split=8 seed=50 val=0.3766 acc=0.3763 f1=0.3490 epoch=43/143 train=10.75s completed=9/10
+actor dir-shuffle split=9 seed=51 val=0.3877 acc=0.3875 f1=0.3609 epoch=35/135 train=10.20s completed=10/10
+Prepared actor dir-role-knn in 5.32s
+actor dir-role-knn split=0 seed=42 val=0.3931 acc=0.3816 f1=0.3471 epoch=26/126 train=13.90s completed=1/10
+actor dir-role-knn split=1 seed=43 val=0.3676 acc=0.3789 f1=0.3454 epoch=29/129 train=14.39s completed=2/10
+actor dir-role-knn split=2 seed=44 val=0.3898 acc=0.3967 f1=0.3647 epoch=35/135 train=15.00s completed=3/10
+actor dir-role-knn split=3 seed=45 val=0.3783 acc=0.3526 f1=0.3282 epoch=34/134 train=14.64s completed=4/10
+actor dir-role-knn split=4 seed=46 val=0.3906 acc=0.3750 f1=0.3518 epoch=31/131 train=14.70s completed=5/10
+actor dir-role-knn split=5 seed=47 val=0.3890 acc=0.3671 f1=0.3541 epoch=44/144 train=15.59s completed=6/10
+actor dir-role-knn split=6 seed=48 val=0.3914 acc=0.3776 f1=0.3423 epoch=37/137 train=15.42s completed=7/10
+actor dir-role-knn split=7 seed=49 val=0.3931 acc=0.3678 f1=0.3370 epoch=27/127 train=14.10s completed=8/10
+actor dir-role-knn split=8 seed=50 val=0.3734 acc=0.3750 f1=0.3507 epoch=41/141 train=15.52s completed=9/10
+actor dir-role-knn split=9 seed=51 val=0.3845 acc=0.3921 f1=0.3633 epoch=35/135 train=15.06s completed=10/10
+Prepared actor role-knn in 5.27s
+actor role-knn split=0 seed=42 val=0.3960 acc=0.3803 f1=0.3448 epoch=25/125 train=10.24s completed=1/10
+actor role-knn split=1 seed=43 val=0.3651 acc=0.3776 f1=0.3432 epoch=29/129 train=10.46s completed=2/10
+actor role-knn split=2 seed=44 val=0.3902 acc=0.3947 f1=0.3655 epoch=35/135 train=11.12s completed=3/10
+actor role-knn split=3 seed=45 val=0.3787 acc=0.3533 f1=0.3296 epoch=39/139 train=11.31s completed=4/10
+actor role-knn split=4 seed=46 val=0.3919 acc=0.3757 f1=0.3548 epoch=31/131 train=10.58s completed=5/10
+actor role-knn split=5 seed=47 val=0.3857 acc=0.3671 f1=0.3542 epoch=45/145 train=11.89s completed=6/10
+actor role-knn split=6 seed=48 val=0.3898 acc=0.3776 f1=0.3414 epoch=38/138 train=11.33s completed=7/10
+actor role-knn split=7 seed=49 val=0.3960 acc=0.3651 f1=0.3405 epoch=31/131 train=10.66s completed=8/10
+actor role-knn split=8 seed=50 val=0.3775 acc=0.3704 f1=0.3451 epoch=42/142 train=11.60s completed=9/10
+actor role-knn split=9 seed=51 val=0.3886 acc=0.3868 f1=0.3592 epoch=33/133 train=10.72s completed=10/10
+Prepared actor role-knn-deg in 1.03s
+actor role-knn-deg split=0 seed=42 val=0.3976 acc=0.3809 f1=0.3479 epoch=26/126 train=10.24s completed=1/10
+actor role-knn-deg split=1 seed=43 val=0.3660 acc=0.3947 f1=0.3793 epoch=51/151 train=12.24s completed=2/10
+actor role-knn-deg split=2 seed=44 val=0.3898 acc=0.3921 f1=0.3658 epoch=38/138 train=11.21s completed=3/10
+actor role-knn-deg split=3 seed=45 val=0.3766 acc=0.3592 f1=0.3417 epoch=47/147 train=11.95s completed=4/10
+actor role-knn-deg split=4 seed=46 val=0.3919 acc=0.3757 f1=0.3533 epoch=31/131 train=10.61s completed=5/10
+actor role-knn-deg split=5 seed=47 val=0.3849 acc=0.3750 f1=0.3582 epoch=42/142 train=11.53s completed=6/10
+actor role-knn-deg split=6 seed=48 val=0.3894 acc=0.3743 f1=0.3392 epoch=39/139 train=11.27s completed=7/10
+actor role-knn-deg split=7 seed=49 val=0.3968 acc=0.3658 f1=0.3418 epoch=31/131 train=10.68s completed=8/10
+actor role-knn-deg split=8 seed=50 val=0.3762 acc=0.3717 f1=0.3470 epoch=42/142 train=11.63s completed=9/10
+actor role-knn-deg split=9 seed=51 val=0.3890 acc=0.3855 f1=0.3570 epoch=33/133 train=10.80s completed=10/10
+Prepared actor role-knn-rand in 1.40s
+actor role-knn-rand split=0 seed=42 val=0.3947 acc=0.3809 f1=0.3454 epoch=25/125 train=10.13s completed=1/10
+actor role-knn-rand split=1 seed=43 val=0.3655 acc=0.3789 f1=0.3457 epoch=29/129 train=10.61s completed=2/10
+actor role-knn-rand split=2 seed=44 val=0.3902 acc=0.3980 f1=0.3687 epoch=35/135 train=11.02s completed=3/10
+actor role-knn-rand split=3 seed=45 val=0.3762 acc=0.3566 f1=0.3345 epoch=39/139 train=11.44s completed=4/10
+actor role-knn-rand split=4 seed=46 val=0.3914 acc=0.3743 f1=0.3538 epoch=31/131 train=10.75s completed=5/10
+actor role-knn-rand split=5 seed=47 val=0.3873 acc=0.3684 f1=0.3570 epoch=46/146 train=11.96s completed=6/10
+actor role-knn-rand split=6 seed=48 val=0.3923 acc=0.3757 f1=0.3426 epoch=39/139 train=11.32s completed=7/10
+actor role-knn-rand split=7 seed=49 val=0.3960 acc=0.3664 f1=0.3409 epoch=31/131 train=10.60s completed=8/10
+actor role-knn-rand split=8 seed=50 val=0.3746 acc=0.3684 f1=0.3435 epoch=43/143 train=11.54s completed=9/10
+actor role-knn-rand split=9 seed=51 val=0.3894 acc=0.3855 f1=0.3569 epoch=33/133 train=10.69s completed=10/10
+Prepared actor rwse in 7.77s
+actor rwse split=0 seed=42 val=0.3931 acc=0.3849 f1=0.3566 epoch=27/127 train=9.28s completed=1/10
+actor rwse split=1 seed=43 val=0.3635 acc=0.3776 f1=0.3485 epoch=25/125 train=9.33s completed=2/10
+actor rwse split=2 seed=44 val=0.3882 acc=0.3974 f1=0.3686 epoch=39/139 train=10.21s completed=3/10
+actor rwse split=3 seed=45 val=0.3746 acc=0.3533 f1=0.3306 epoch=42/142 train=10.49s completed=4/10
+actor rwse split=4 seed=46 val=0.3902 acc=0.3855 f1=0.3643 epoch=34/134 train=9.74s completed=5/10
+actor rwse split=5 seed=47 val=0.3840 acc=0.3678 f1=0.3527 epoch=45/145 train=10.51s completed=6/10
+actor rwse split=6 seed=48 val=0.3910 acc=0.3730 f1=0.3387 epoch=40/140 train=9.52s completed=7/10
+actor rwse split=7 seed=49 val=0.3951 acc=0.3625 f1=0.3394 epoch=32/132 train=9.37s completed=8/10
+actor rwse split=8 seed=50 val=0.3766 acc=0.3697 f1=0.3390 epoch=33/133 train=9.83s completed=9/10
+actor rwse split=9 seed=51 val=0.3894 acc=0.3868 f1=0.3618 epoch=36/136 train=10.05s completed=10/10

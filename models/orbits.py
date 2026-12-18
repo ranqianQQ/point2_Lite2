@@ -25,6 +25,8 @@ class GraphOperators:
     extensions: torch.nn.Module | None = None
     mark_table: tuple[torch.Tensor, torch.Tensor] | None = None
     peer_features: torch.Tensor | None = None
+    role_bank: torch.nn.Module | None = None
+    structure_bank: torch.nn.Module | None = None
 
     def to(self, device: torch.device) -> "GraphOperators":
         def move(x):
@@ -36,6 +38,8 @@ class GraphOperators:
             structure_stats=move(self.structure_stats), extensions=move(self.extensions),
             mark_table=None if self.mark_table is None else tuple(map(move, self.mark_table)),
             peer_features=move(self.peer_features),
+            role_bank=move(self.role_bank),
+            structure_bank=move(self.structure_bank),
         )
 
 
@@ -161,7 +165,8 @@ def pack_structure_stats(rows) -> torch.Tensor:
 
 
 def build_operators(edges: np.ndarray, num_nodes: int, name: str = "", *,
-                    structure_stats: bool = False, branch: str = "orbits") -> GraphOperators:
+                    structure_stats: bool = False, branch: str = "orbits",
+                    structure_mode: str = "") -> GraphOperators:
     """Pack nonempty rows in relation order so all orbits share one multiplication."""
     a = sp.csr_matrix((np.ones(len(edges), dtype=np.int64), edges.T),
                       shape=(num_nodes, num_nodes))
@@ -176,6 +181,12 @@ def build_operators(edges: np.ndarray, num_nodes: int, name: str = "", *,
     adjacency = torch.sparse_coo_tensor(adjacency.indices(), inv[i] * inv[j], a.shape).coalesce()
     if branch == "backbone":
         return GraphOperators(adjacency)
+    if branch == "structure":
+        from .structure_bank import StructureBank
+        return GraphOperators(adjacency, structure_bank=StructureBank(edges, num_nodes, structure_mode))
+    if branch in ("role-stats", "role-pool", "closure-features"):
+        from .role_interactions import RoleBank
+        return GraphOperators(adjacency, role_bank=RoleBank(a, branch))
     if branch in ("edge", "table"):
         from .extensions import EdgeExtensions
         bank = EdgeExtensions(a)

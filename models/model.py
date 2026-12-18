@@ -3,12 +3,15 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from config import Config, EDGE_ENCODINGS, TABLE_ENCODINGS
+from config import (Config, DIRECTED_ENCODINGS, EDGE_ENCODINGS, POSITION_ENCODINGS,
+                    ROLE_ENCODINGS, ROLE_GRAPH_ENCODINGS, TABLE_ENCODINGS)
 from .extensions import ExtensionRoute
 from .layers import BackboneRoute, GraphLayer, RouteAttention
 from .orbits import GraphOperators
 from .peers import PeerRoute
 from .role_tables import TableRoute
+from .role_interactions import RoleRoute
+from .structure_routes import DirectedRoute, PositionRoute, RoleGraphRoute
 
 
 class RouteQK(nn.Module):
@@ -33,6 +36,14 @@ class RouteQK(nn.Module):
             self.attention = ExtensionRoute(config.hidden_dim, config.orbit_dim, structure_encoding)
         elif structure_encoding in TABLE_ENCODINGS:
             self.attention = TableRoute(config.hidden_dim, config.orbit_dim, structure_encoding)
+        elif structure_encoding in ROLE_ENCODINGS:
+            self.attention = RoleRoute(config.hidden_dim, config.orbit_dim, structure_encoding)
+        elif structure_encoding in DIRECTED_ENCODINGS:
+            self.attention = DirectedRoute(config.hidden_dim, config.orbit_dim, structure_encoding)
+        elif structure_encoding in ROLE_GRAPH_ENCODINGS:
+            self.attention = RoleGraphRoute(config.hidden_dim, config.orbit_dim, structure_encoding)
+        elif structure_encoding in POSITION_ENCODINGS:
+            self.attention = PositionRoute(config.hidden_dim, config.orbit_dim, structure_encoding)
         else:
             self.attention = RouteAttention(config.hidden_dim, config.orbit_dim, structure_encoding)
 

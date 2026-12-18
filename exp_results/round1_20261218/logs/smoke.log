@@ -1,0 +1,94 @@
+/root/miniconda3/lib/python3.8/site-packages/scipy/sparse/_index.py:146: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+Prepared chameleon backbone group in 0.35s
+chameleon backbone split=0 seed=42 val=0.2561 acc=0.2528 f1=0.0925 epoch=2/2 train=0.37s completed=1/1
+Prepared chameleon stats group in 0.52s
+chameleon stats split=0 seed=42 val=0.2561 acc=0.2528 f1=0.0925 epoch=2/2 train=0.11s completed=1/1
+Prepared chameleon table-2 group in 0.15s
+chameleon table-2 split=0 seed=42 val=0.2561 acc=0.2528 f1=0.0925 epoch=2/2 train=0.07s completed=1/1
+Prepared chameleon edge-joint group in 0.11s
+chameleon edge-joint split=0 seed=42 val=0.2561 acc=0.2528 f1=0.0928 epoch=2/2 train=0.12s completed=1/1
+chameleon role-product split=0 seed=42 val=0.2561 acc=0.2528 f1=0.0925 epoch=2/2 train=0.09s completed=1/1
+chameleon role-difference split=0 seed=42 val=0.2561 acc=0.2528 f1=0.0925 epoch=2/2 train=0.09s completed=1/1
+Prepared chameleon clr-role group in 0.40s
+chameleon clr-role split=0 seed=42 val=0.2561 acc=0.2528 f1=0.0928 epoch=2/2 train=0.07s completed=1/1
+chameleon z-role split=0 seed=42 val=0.2561 acc=0.2528 f1=0.0928 epoch=2/2 train=0.07s completed=1/1
+chameleon z-joint split=0 seed=42 val=0.2561 acc=0.2528 f1=0.0925 epoch=2/2 train=0.07s completed=1/1
+chameleon closure split=0 seed=42 val=0.2561 acc=0.2528 f1=0.0928 epoch=2/2 train=0.07s completed=1/1
+chameleon closure-role split=0 seed=42 val=0.2561 acc=0.2528 f1=0.0925 epoch=2/2 train=0.07s completed=1/1
+chameleon conditional-closure split=0 seed=42 val=0.2561 acc=0.2528 f1=0.0928 epoch=2/2 train=0.07s completed=1/1
+Prepared chameleon role-pooling group in 0.40s
+chameleon role-pooling split=0 seed=42 val=0.2561 acc=0.2528 f1=0.0925 epoch=2/2 train=0.08s completed=1/1
+chameleon role-sum split=0 seed=42 val=0.2561 acc=0.2584 f1=0.0998 epoch=2/2 train=0.07s completed=1/1
+chameleon adaptive-role-aggregation split=0 seed=42 val=0.2561 acc=0.2528 f1=0.0925 epoch=2/2 train=0.07s completed=1/1
+Prepared chameleon closure-feature group in 0.40s
+chameleon closure-feature split=0 seed=42 val=0.2561 acc=0.2584 f1=0.0998 epoch=2/2 train=0.09s completed=1/1
+Prepared roman-empire backbone group in 0.53s
+roman-empire backbone split=0 seed=42 val=0.1394 acc=0.1357 f1=0.0133 epoch=1/2 train=0.34s completed=1/1
+Prepared roman-empire stats group in 0.90s
+roman-empire stats split=0 seed=42 val=0.1394 acc=0.1357 f1=0.0133 epoch=1/2 train=0.43s completed=1/1
+Prepared roman-empire table-2 group in 0.82s
+roman-empire table-2 split=0 seed=42 val=0.1394 acc=0.1357 f1=0.0133 epoch=1/2 train=0.32s completed=1/1
+Prepared roman-empire edge-joint group in 0.59s
+roman-empire edge-joint split=0 seed=42 val=0.1394 acc=0.1357 f1=0.0133 epoch=1/2 train=0.39s completed=1/1
+roman-empire role-product split=0 seed=42 val=0.1394 acc=0.1357 f1=0.0133 epoch=1/2 train=0.35s completed=1/1
+roman-empire role-difference split=0 seed=42 val=0.1394 acc=0.1357 f1=0.0133 epoch=1/2 train=0.36s completed=1/1
+Prepared roman-empire clr-role group in 0.71s
+roman-empire clr-role split=0 seed=42 val=0.1394 acc=0.1357 f1=0.0133 epoch=1/2 train=0.31s completed=1/1
+roman-empire z-role split=0 seed=42 val=0.1394 acc=0.1357 f1=0.0133 epoch=1/2 train=0.31s completed=1/1
+roman-empire z-joint split=0 seed=42 val=0.1394 acc=0.1357 f1=0.0133 epoch=1/2 train=0.31s completed=1/1
+roman-empire closure split=0 seed=42 val=0.1394 acc=0.1357 f1=0.0133 epoch=1/2 train=0.31s completed=1/1
+roman-empire closure-role split=0 seed=42 val=0.1394 acc=0.1357 f1=0.0133 epoch=1/2 train=0.31s completed=1/1
+roman-empire conditional-closure split=0 seed=42 val=0.1394 acc=0.1357 f1=0.0133 epoch=1/2 train=0.31s completed=1/1
+Prepared roman-empire role-pooling group in 0.80s
+roman-empire role-pooling split=0 seed=42 val=0.1394 acc=0.1357 f1=0.0133 epoch=1/2 train=0.32s completed=1/1
+roman-empire role-sum split=0 seed=42 val=0.1394 acc=0.1357 f1=0.0133 epoch=1/2 train=0.32s completed=1/1
+roman-empire adaptive-role-aggregation split=0 seed=42 val=0.1394 acc=0.1357 f1=0.0133 epoch=1/2 train=0.32s completed=1/1
+Prepared roman-empire closure-feature group in 0.79s
+roman-empire closure-feature split=0 seed=42 val=0.1394 acc=0.1357 f1=0.0133 epoch=1/2 train=0.33s completed=1/1
+Prepared squirrel backbone group in 0.13s
+squirrel backbone split=0 seed=42 val=0.3150 acc=0.3528 f1=0.1043 epoch=1/2 train=0.17s completed=1/1
+Prepared squirrel stats group in 10.65s
+squirrel stats split=0 seed=42 val=0.3150 acc=0.3528 f1=0.1043 epoch=1/2 train=0.23s completed=1/1
+Prepared squirrel table-2 group in 1.41s
+squirrel table-2 split=0 seed=42 val=0.3150 acc=0.3528 f1=0.1043 epoch=1/2 train=0.17s completed=1/1
+Prepared squirrel edge-joint group in 1.14s
+squirrel edge-joint split=0 seed=42 val=0.3150 acc=0.3528 f1=0.1043 epoch=1/2 train=0.49s completed=1/1
+squirrel role-product split=0 seed=42 val=0.3150 acc=0.3528 f1=0.1043 epoch=1/2 train=0.38s completed=1/1
+squirrel role-difference split=0 seed=42 val=0.3150 acc=0.3528 f1=0.1043 epoch=1/2 train=0.41s completed=1/1
+Prepared squirrel clr-role group in 9.96s
+squirrel clr-role split=0 seed=42 val=0.3150 acc=0.3528 f1=0.1043 epoch=1/2 train=0.18s completed=1/1
+squirrel z-role split=0 seed=42 val=0.3150 acc=0.3528 f1=0.1043 epoch=1/2 train=0.18s completed=1/1
+squirrel z-joint split=0 seed=42 val=0.3150 acc=0.3528 f1=0.1043 epoch=1/2 train=0.17s completed=1/1
+squirrel closure split=0 seed=42 val=0.3150 acc=0.3528 f1=0.1043 epoch=1/2 train=0.17s completed=1/1
+squirrel closure-role split=0 seed=42 val=0.3150 acc=0.3528 f1=0.1043 epoch=1/2 train=0.17s completed=1/1
+squirrel conditional-closure split=0 seed=42 val=0.3150 acc=0.3528 f1=0.1043 epoch=1/2 train=0.17s completed=1/1
+Prepared squirrel role-pooling group in 10.20s
+squirrel role-pooling split=0 seed=42 val=0.3150 acc=0.3528 f1=0.1043 epoch=1/2 train=0.17s completed=1/1
+squirrel role-sum split=0 seed=42 val=0.3150 acc=0.3528 f1=0.1043 epoch=1/2 train=0.17s completed=1/1
+squirrel adaptive-role-aggregation split=0 seed=42 val=0.3150 acc=0.3528 f1=0.1043 epoch=1/2 train=0.18s completed=1/1
+Prepared squirrel closure-feature group in 10.28s
+squirrel closure-feature split=0 seed=42 val=0.3150 acc=0.3528 f1=0.1043 epoch=1/2 train=0.19s completed=1/1
+Prepared actor backbone group in 0.17s
+actor backbone split=0 seed=42 val=0.2775 acc=0.2789 f1=0.1629 epoch=2/2 train=0.06s completed=1/1
+Prepared actor stats group in 15.61s
+actor stats split=0 seed=42 val=0.2771 acc=0.2789 f1=0.1629 epoch=2/2 train=0.41s completed=1/1
+Prepared actor table-2 group in 0.40s
+actor table-2 split=0 seed=42 val=0.2771 acc=0.2789 f1=0.1629 epoch=2/2 train=0.07s completed=1/1
+Prepared actor edge-joint group in 0.22s
+actor edge-joint split=0 seed=42 val=0.2775 acc=0.2789 f1=0.1629 epoch=2/2 train=0.14s completed=1/1
+actor role-product split=0 seed=42 val=0.2767 acc=0.2789 f1=0.1629 epoch=2/2 train=0.10s completed=1/1
+actor role-difference split=0 seed=42 val=0.2767 acc=0.2796 f1=0.1633 epoch=2/2 train=0.12s completed=1/1
+Prepared actor clr-role group in 10.97s
+actor clr-role split=0 seed=42 val=0.2763 acc=0.2803 f1=0.1644 epoch=2/2 train=0.07s completed=1/1
+actor z-role split=0 seed=42 val=0.2767 acc=0.2796 f1=0.1632 epoch=2/2 train=0.07s completed=1/1
+actor z-joint split=0 seed=42 val=0.2771 acc=0.2803 f1=0.1637 epoch=2/2 train=0.07s completed=1/1
+actor closure split=0 seed=42 val=0.2775 acc=0.2789 f1=0.1637 epoch=2/2 train=0.07s completed=1/1
+actor closure-role split=0 seed=42 val=0.2763 acc=0.2809 f1=0.1651 epoch=2/2 train=0.07s completed=1/1
+actor conditional-closure split=0 seed=42 val=0.2792 acc=0.2796 f1=0.1640 epoch=2/2 train=0.07s completed=1/1
+Prepared actor role-pooling group in 13.97s
+actor role-pooling split=0 seed=42 val=0.2771 acc=0.2789 f1=0.1629 epoch=2/2 train=0.26s completed=1/1
+actor role-sum split=0 seed=42 val=0.2767 acc=0.2796 f1=0.1633 epoch=2/2 train=0.26s completed=1/1
+actor adaptive-role-aggregation split=0 seed=42 val=0.2775 acc=0.2789 f1=0.1629 epoch=2/2 train=0.26s completed=1/1
+Prepared actor closure-feature group in 12.75s
+actor closure-feature split=0 seed=42 val=0.2775 acc=0.2789 f1=0.1629 epoch=2/2 train=0.16s completed=1/1

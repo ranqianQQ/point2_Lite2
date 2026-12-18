@@ -1,0 +1,9 @@
+/root/miniconda3/lib/python3.8/site-packages/scipy/sparse/_index.py:146: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+Prepared roman-empire backbone group in 0.88s
+roman-empire backbone split=0 seed=42 val=0.8782 acc=0.8641 f1=0.8235 epoch=520/720 train=332.15s completed=1/10
+roman-empire backbone split=1 seed=43 val=0.8691 acc=0.8690 f1=0.8418 epoch=1155/1355 train=693.81s completed=2/10
+roman-empire backbone split=2 seed=44 val=0.8740 acc=0.8630 f1=0.8234 epoch=1553/1753 train=764.18s completed=3/10
+roman-empire backbone split=3 seed=45 val=0.8778 acc=0.8696 f1=0.8393 epoch=1283/1483 train=652.97s completed=4/10
+roman-empire backbone split=4 seed=46 val=0.8944 acc=0.8884 f1=0.8563 epoch=1656/1856 train=851.33s completed=5/10
+roman-empire backbone split=5 seed=47 val=0.8941 acc=0.8939 f1=0.8645 epoch=1102/1302 train=703.77s completed=6/10

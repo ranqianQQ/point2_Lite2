@@ -1,0 +1,32 @@
+/root/miniconda3/lib/python3.8/site-packages/scipy/sparse/_index.py:146: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+Prepared chameleon backbone group in 0.31s
+chameleon backbone split=0 seed=42 val=0.4526 acc=0.4888 f1=0.4403 epoch=359/509 train=17.50s completed=1/10
+chameleon backbone split=1 seed=43 val=0.5088 acc=0.5506 f1=0.4762 epoch=326/476 train=16.30s completed=2/10
+chameleon backbone split=2 seed=44 val=0.5193 acc=0.4438 f1=0.3942 epoch=142/292 train=10.60s completed=3/10
+chameleon backbone split=3 seed=45 val=0.4947 acc=0.4213 f1=0.3376 epoch=129/279 train=9.61s completed=4/10
+chameleon backbone split=4 seed=46 val=0.4947 acc=0.5169 f1=0.4484 epoch=190/340 train=11.91s completed=5/10
+chameleon backbone split=5 seed=47 val=0.5053 acc=0.4888 f1=0.4228 epoch=127/277 train=9.98s completed=6/10
+chameleon backbone split=6 seed=48 val=0.5193 acc=0.4607 f1=0.4158 epoch=275/425 train=15.11s completed=7/10
+chameleon backbone split=7 seed=49 val=0.5719 acc=0.4045 f1=0.3557 epoch=243/393 train=13.82s completed=8/10
+chameleon backbone split=8 seed=50 val=0.4351 acc=0.4213 f1=0.3155 epoch=150/300 train=10.70s completed=9/10
+chameleon backbone split=9 seed=51 val=0.5018 acc=0.4719 f1=0.4382 epoch=243/393 train=12.64s completed=10/10
+Prepared chameleon stats group in 0.62s
+chameleon stats split=0 seed=42 val=0.4632 acc=0.5281 f1=0.4729 epoch=322/472 train=18.08s completed=1/10
+chameleon stats split=1 seed=43 val=0.5088 acc=0.5562 f1=0.4774 epoch=298/448 train=18.32s completed=2/10
+chameleon stats split=2 seed=44 val=0.5088 acc=0.4663 f1=0.4051 epoch=122/272 train=11.17s completed=3/10
+chameleon stats split=3 seed=45 val=0.4877 acc=0.4326 f1=0.3133 epoch=123/273 train=11.22s completed=4/10
+chameleon stats split=4 seed=46 val=0.4947 acc=0.5225 f1=0.4507 epoch=189/339 train=13.92s completed=5/10
+chameleon stats split=5 seed=47 val=0.5018 acc=0.5056 f1=0.4231 epoch=132/282 train=11.71s completed=6/10
+chameleon stats split=6 seed=48 val=0.5123 acc=0.5225 f1=0.4978 epoch=475/625 train=25.61s completed=7/10
+chameleon stats split=7 seed=49 val=0.5544 acc=0.4045 f1=0.3478 epoch=335/485 train=19.90s completed=8/10
+chameleon stats split=8 seed=50 val=0.5088 acc=0.4270 f1=0.3391 epoch=497/647 train=25.94s completed=9/10
+chameleon stats split=9 seed=51 val=0.4702 acc=0.4494 f1=0.3920 epoch=147/297 train=12.14s completed=10/10
+Prepared chameleon table-2 group in 0.18s
+chameleon table-2 split=0 seed=42 val=0.4561 acc=0.5112 f1=0.4497 epoch=380/530 train=19.45s completed=1/10
+chameleon table-2 split=1 seed=43 val=0.4912 acc=0.5056 f1=0.4386 epoch=245/395 train=14.27s completed=2/10
+chameleon table-2 split=2 seed=44 val=0.5333 acc=0.4382 f1=0.3696 epoch=128/278 train=10.32s completed=3/10
+chameleon table-2 split=3 seed=45 val=0.5298 acc=0.4607 f1=0.4102 epoch=212/362 train=13.34s completed=4/10
+chameleon table-2 split=4 seed=46 val=0.4947 acc=0.4438 f1=0.3829 epoch=272/422 train=13.22s completed=5/10
+chameleon table-2 split=5 seed=47 val=0.4982 acc=0.4831 f1=0.4247 epoch=137/287 train=9.73s completed=6/10
+chameleon table-2 split=6 seed=48 val=0.5263 acc=0.5281 f1=0.4927 epoch=415/565 train=20.24s completed=7/10

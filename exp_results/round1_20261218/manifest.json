@@ -1,0 +1,37 @@
+{
+  "source_sha256": {
+    "config.py": "b326f75339841050cc226caabdd3524fd73652a82050d23200ced0da3b9aa689",
+    "data.py": "d41fd911568c2225b9f9564d463f5770f8c4b907f907761675510bc6561224dd",
+    "main.py": "3e359282bae0cf405359fe788df7fa66fdf355abd007e188a662377465b304ae",
+    "run_role_round.py": "6f59dee0c34bb62ff11249cae0c523d94c78f1887e0bb8226ffadbda444ff7eb",
+    "models/__init__.py": "09696e5ad9871a4ed825df68bccf968561d9e97bc71926d94e8db189f8c950ca",
+    "models/diagnostics.py": "0d2349c569bd4ff95ecce3b1ad8f7b818d43a7d7bf6dc37565dd60dad7fe41cd",
+    "models/extensions.py": "5abc2a8db9c07d5a298cb6ef57974a4c85dc159f627ac36b6131870509ffb1f7",
+    "models/layers.py": "64c0200e9c49b8060e168f2dc6ee5c821d44dc410aaffa513aeeb02ec08afdbf",
+    "models/model.py": "417db7c1402cf84cc227b5aec9ee07179ae9b6e9462baa191abd28054b788273",
+    "models/orbit_factored.py": "641ca93b678a3c5fb558ccfd44794470a8040904ca7a298b2bbeb6bb5df0cfc7",
+    "models/orbits.py": "f545a306792353b36adeacda5f2ec77fe5beb2a84c5c6c891d06f3e2fffe5300",
+    "models/peers.py": "aec7657ecb125912201aa40cd4bcad55702c68dd2f46b9bac207f69be7f24367",
+    "models/role_interactions.py": "41f9108cda904f4fce79605f9b93a6b0f52d851a03fc5ae174e65699c636ccdc",
+    "models/role_tables.py": "d09c0d495921394203c117f4be1174ffb5e152a65b46f4ae807bd8f3d96bed1b"
+  },
+  "max_epochs": 2000,
+  "splits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "python": "3.8.10",
+  "torch": "2.0.0+cu118",
+  "numpy": "1.24.2",
+  "scipy": "1.10.1",
+  "device": "cuda:0",
+  "gpu": "NVIDIA GeForce GTX 1080 Ti"
+}

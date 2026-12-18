@@ -11,7 +11,18 @@ ORBIT_ENCODINGS = ("none", "stats", "stats-film", "stats-irfi", "profile",
                    "profile-linear", "profile-noglobal")
 EDGE_ENCODINGS = ("edge-marginal", "edge-triples", "edge-joint")
 TABLE_ENCODINGS = ("table-1", "table-2", "table-3")
-STRUCTURE_ENCODINGS = ORBIT_ENCODINGS + ("backbone", "peers") + EDGE_ENCODINGS + TABLE_ENCODINGS
+ROLE_STAT_ENCODINGS = ("clr-role", "z-role", "z-joint", "closure", "closure-role",
+                       "conditional-closure")
+ROLE_POOL_ENCODINGS = ("role-pooling", "role-sum", "adaptive-role-aggregation", "closure-feature")
+ROLE_PAIR_ENCODINGS = ("role-product", "role-difference")
+ROLE_ENCODINGS = ROLE_STAT_ENCODINGS + ROLE_POOL_ENCODINGS + ROLE_PAIR_ENCODINGS
+DIRECTED_ENCODINGS = ("dir-stat", "dir-prop", "dir-role", "dir-deg", "undir-stat",
+                      "dir-shuffle", "dir-role-knn")
+ROLE_GRAPH_ENCODINGS = ("role-knn", "role-knn-deg", "role-knn-rand")
+POSITION_ENCODINGS = ("rwse",)
+STRUCTURE_V2_ENCODINGS = DIRECTED_ENCODINGS + ROLE_GRAPH_ENCODINGS + POSITION_ENCODINGS
+STRUCTURE_ENCODINGS = (ORBIT_ENCODINGS + ("backbone", "peers") + EDGE_ENCODINGS + TABLE_ENCODINGS
+                       + ROLE_ENCODINGS + STRUCTURE_V2_ENCODINGS)
 
 
 @dataclass(frozen=True)

@@ -1,0 +1,156 @@
+/root/miniconda3/lib/python3.8/site-packages/scipy/sparse/_index.py:146: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+Prepared chameleon backbone in 0.74s
+chameleon backbone split=0 seed=42 val=0.4667 acc=0.5169 f1=0.4725 epoch=332/482 train=49.05s completed=1/10
+chameleon backbone split=1 seed=43 val=0.4982 acc=0.5449 f1=0.4653 epoch=268/418 train=41.02s completed=2/10
+chameleon backbone split=2 seed=44 val=0.5158 acc=0.4663 f1=0.4187 epoch=142/292 train=25.43s completed=3/10
+chameleon backbone split=3 seed=45 val=0.4912 acc=0.4438 f1=0.3462 epoch=146/296 train=37.55s completed=4/10
+chameleon backbone split=4 seed=46 val=0.4912 acc=0.5169 f1=0.4475 epoch=208/358 train=45.39s completed=5/10
+chameleon backbone split=5 seed=47 val=0.5088 acc=0.4888 f1=0.4460 epoch=295/445 train=56.45s completed=6/10
+chameleon backbone split=6 seed=48 val=0.5193 acc=0.4719 f1=0.4388 epoch=382/532 train=67.04s completed=7/10
+chameleon backbone split=7 seed=49 val=0.5719 acc=0.3933 f1=0.3623 epoch=365/515 train=65.65s completed=8/10
+chameleon backbone split=8 seed=50 val=0.5053 acc=0.4326 f1=0.3604 epoch=510/660 train=84.26s completed=9/10
+chameleon backbone split=9 seed=51 val=0.4702 acc=0.4494 f1=0.3966 epoch=196/346 train=44.29s completed=10/10
+Prepared chameleon stats in 0.61s
+chameleon stats split=0 seed=42 val=0.4561 acc=0.4719 f1=0.4261 epoch=348/498 train=57.60s completed=1/10
+chameleon stats split=1 seed=43 val=0.5053 acc=0.5618 f1=0.4521 epoch=345/495 train=55.66s completed=2/10
+chameleon stats split=2 seed=44 val=0.5123 acc=0.4438 f1=0.4025 epoch=215/365 train=40.93s completed=3/10
+chameleon stats split=3 seed=45 val=0.5053 acc=0.4326 f1=0.3327 epoch=182/332 train=32.30s completed=4/10
+chameleon stats split=4 seed=46 val=0.4877 acc=0.5225 f1=0.4334 epoch=211/361 train=41.36s completed=5/10
+chameleon stats split=5 seed=47 val=0.5228 acc=0.4607 f1=0.4300 epoch=503/653 train=69.10s completed=6/10
+chameleon stats split=6 seed=48 val=0.5088 acc=0.4888 f1=0.4123 epoch=316/466 train=48.21s completed=7/10
+chameleon stats split=7 seed=49 val=0.5368 acc=0.4382 f1=0.4157 epoch=219/369 train=38.39s completed=8/10
+chameleon stats split=8 seed=50 val=0.5228 acc=0.4494 f1=0.3881 epoch=485/635 train=64.14s completed=9/10
+chameleon stats split=9 seed=51 val=0.5158 acc=0.4775 f1=0.4211 epoch=200/350 train=35.86s completed=10/10
+Prepared chameleon closure in 0.50s
+chameleon closure split=0 seed=42 val=0.4737 acc=0.5281 f1=0.4400 epoch=171/321 train=32.12s completed=1/10
+chameleon closure split=1 seed=43 val=0.5404 acc=0.5281 f1=0.4599 epoch=433/583 train=59.55s completed=2/10
+chameleon closure split=2 seed=44 val=0.5228 acc=0.4551 f1=0.4000 epoch=148/298 train=32.22s completed=3/10
+chameleon closure split=3 seed=45 val=0.4982 acc=0.4382 f1=0.3169 epoch=155/305 train=32.73s completed=4/10
+chameleon closure split=4 seed=46 val=0.4842 acc=0.4888 f1=0.3899 epoch=163/313 train=32.48s completed=5/10
+chameleon closure split=5 seed=47 val=0.5088 acc=0.4494 f1=0.4046 epoch=252/402 train=43.38s completed=6/10
+chameleon closure split=6 seed=48 val=0.5158 acc=0.5337 f1=0.4751 epoch=222/372 train=40.08s completed=7/10
+chameleon closure split=7 seed=49 val=0.5474 acc=0.3876 f1=0.3504 epoch=335/485 train=52.58s completed=8/10
+chameleon closure split=8 seed=50 val=0.5228 acc=0.5169 f1=0.4357 epoch=365/515 train=49.84s completed=9/10
+chameleon closure split=9 seed=51 val=0.4807 acc=0.4663 f1=0.4247 epoch=371/521 train=46.07s completed=10/10
+Prepared chameleon dir-stat in 0.15s
+chameleon dir-stat split=0 seed=42 val=0.4737 acc=0.5112 f1=0.4643 epoch=334/484 train=45.51s completed=1/10
+chameleon dir-stat split=1 seed=43 val=0.5018 acc=0.4888 f1=0.4094 epoch=299/449 train=40.71s completed=2/10
+chameleon dir-stat split=2 seed=44 val=0.5228 acc=0.4719 f1=0.4177 epoch=125/275 train=24.98s completed=3/10
+chameleon dir-stat split=3 seed=45 val=0.5053 acc=0.4157 f1=0.3164 epoch=146/296 train=28.23s completed=4/10
+chameleon dir-stat split=4 seed=46 val=0.4737 acc=0.4888 f1=0.4206 epoch=211/361 train=37.01s completed=5/10
+chameleon dir-stat split=5 seed=47 val=0.5053 acc=0.4663 f1=0.4096 epoch=168/318 train=31.48s completed=6/10
+chameleon dir-stat split=6 seed=48 val=0.5088 acc=0.5337 f1=0.4955 epoch=399/549 train=56.10s completed=7/10
+chameleon dir-stat split=7 seed=49 val=0.5684 acc=0.4213 f1=0.3892 epoch=477/627 train=65.47s completed=8/10
+chameleon dir-stat split=8 seed=50 val=0.5088 acc=0.5056 f1=0.4327 epoch=408/558 train=56.04s completed=9/10
+chameleon dir-stat split=9 seed=51 val=0.4842 acc=0.4607 f1=0.4239 epoch=235/385 train=38.48s completed=10/10
+Prepared chameleon dir-prop in 0.10s
+chameleon dir-prop split=0 seed=42 val=0.4667 acc=0.5281 f1=0.4665 epoch=329/479 train=71.28s completed=1/10
+chameleon dir-prop split=1 seed=43 val=0.4947 acc=0.5449 f1=0.4324 epoch=284/434 train=66.22s completed=2/10
+chameleon dir-prop split=2 seed=44 val=0.5193 acc=0.5000 f1=0.4444 epoch=114/264 train=27.70s completed=3/10
+chameleon dir-prop split=3 seed=45 val=0.4912 acc=0.4157 f1=0.2962 epoch=132/282 train=29.28s completed=4/10
+chameleon dir-prop split=4 seed=46 val=0.4842 acc=0.5056 f1=0.4267 epoch=181/331 train=34.65s completed=5/10
+chameleon dir-prop split=5 seed=47 val=0.4982 acc=0.4831 f1=0.4358 epoch=282/432 train=44.13s completed=6/10
+chameleon dir-prop split=6 seed=48 val=0.5053 acc=0.5281 f1=0.4835 epoch=377/527 train=54.61s completed=7/10
+chameleon dir-prop split=7 seed=49 val=0.5719 acc=0.4157 f1=0.3682 epoch=218/368 train=38.47s completed=8/10
+chameleon dir-prop split=8 seed=50 val=0.5158 acc=0.4775 f1=0.4308 epoch=357/507 train=52.43s completed=9/10
+chameleon dir-prop split=9 seed=51 val=0.4596 acc=0.4494 f1=0.4014 epoch=222/372 train=39.85s completed=10/10
+Prepared chameleon dir-role in 0.14s
+chameleon dir-role split=0 seed=42 val=0.4632 acc=0.5449 f1=0.4504 epoch=273/423 train=43.66s completed=1/10
+chameleon dir-role split=1 seed=43 val=0.5018 acc=0.5730 f1=0.4902 epoch=269/419 train=44.74s completed=2/10
+chameleon dir-role split=2 seed=44 val=0.5228 acc=0.4719 f1=0.4358 epoch=219/369 train=40.00s completed=3/10
+chameleon dir-role split=3 seed=45 val=0.4982 acc=0.4551 f1=0.3857 epoch=174/324 train=34.99s completed=4/10
+chameleon dir-role split=4 seed=46 val=0.4842 acc=0.5000 f1=0.4288 epoch=230/380 train=37.88s completed=5/10
+chameleon dir-role split=5 seed=47 val=0.5018 acc=0.4551 f1=0.4161 epoch=242/392 train=39.72s completed=6/10
+chameleon dir-role split=6 seed=48 val=0.5228 acc=0.4494 f1=0.4078 epoch=346/496 train=52.39s completed=7/10
+chameleon dir-role split=7 seed=49 val=0.5579 acc=0.3989 f1=0.3493 epoch=247/397 train=43.06s completed=8/10
+chameleon dir-role split=8 seed=50 val=0.5193 acc=0.4551 f1=0.4181 epoch=442/592 train=64.31s completed=9/10
+chameleon dir-role split=9 seed=51 val=0.4982 acc=0.3933 f1=0.3383 epoch=276/426 train=46.65s completed=10/10
+Prepared chameleon dir-deg in 0.15s
+chameleon dir-deg split=0 seed=42 val=0.4561 acc=0.4944 f1=0.4431 epoch=257/407 train=25.56s completed=1/10
+chameleon dir-deg split=1 seed=43 val=0.4982 acc=0.5562 f1=0.4670 epoch=330/480 train=30.29s completed=2/10
+chameleon dir-deg split=2 seed=44 val=0.5333 acc=0.3933 f1=0.3351 epoch=130/280 train=16.68s completed=3/10
+chameleon dir-deg split=3 seed=45 val=0.5088 acc=0.4775 f1=0.4264 epoch=351/501 train=29.77s completed=4/10
+chameleon dir-deg split=4 seed=46 val=0.4842 acc=0.5281 f1=0.4425 epoch=174/324 train=20.62s completed=5/10
+chameleon dir-deg split=5 seed=47 val=0.5228 acc=0.4438 f1=0.4135 epoch=324/474 train=28.87s completed=6/10
+chameleon dir-deg split=6 seed=48 val=0.5053 acc=0.4551 f1=0.3635 epoch=246/396 train=26.45s completed=7/10
+chameleon dir-deg split=7 seed=49 val=0.5754 acc=0.4213 f1=0.3687 epoch=250/400 train=26.75s completed=8/10
+chameleon dir-deg split=8 seed=50 val=0.5088 acc=0.4831 f1=0.4294 epoch=365/515 train=35.48s completed=9/10
+chameleon dir-deg split=9 seed=51 val=0.5088 acc=0.4831 f1=0.4496 epoch=279/429 train=28.38s completed=10/10
+Prepared chameleon undir-stat in 0.19s
+chameleon undir-stat split=0 seed=42 val=0.4667 acc=0.4775 f1=0.4418 epoch=324/474 train=30.87s completed=1/10
+chameleon undir-stat split=1 seed=43 val=0.4947 acc=0.5169 f1=0.4214 epoch=202/352 train=23.18s completed=2/10
+chameleon undir-stat split=2 seed=44 val=0.5404 acc=0.4494 f1=0.3935 epoch=235/385 train=25.71s completed=3/10
+chameleon undir-stat split=3 seed=45 val=0.5088 acc=0.5056 f1=0.4526 epoch=310/460 train=30.65s completed=4/10
+chameleon undir-stat split=4 seed=46 val=0.4807 acc=0.5337 f1=0.4761 epoch=189/339 train=22.27s completed=5/10
+chameleon undir-stat split=5 seed=47 val=0.5053 acc=0.4719 f1=0.4307 epoch=241/391 train=25.96s completed=6/10
+chameleon undir-stat split=6 seed=48 val=0.5088 acc=0.5056 f1=0.4462 epoch=347/497 train=32.18s completed=7/10
+chameleon undir-stat split=7 seed=49 val=0.5719 acc=0.4045 f1=0.3569 epoch=311/461 train=30.86s completed=8/10
+chameleon undir-stat split=8 seed=50 val=0.5088 acc=0.4888 f1=0.4180 epoch=384/534 train=32.54s completed=9/10
+chameleon undir-stat split=9 seed=51 val=0.4807 acc=0.4775 f1=0.4299 epoch=192/342 train=21.09s completed=10/10
+Prepared chameleon dir-shuffle in 0.14s
+chameleon dir-shuffle split=0 seed=42 val=0.4632 acc=0.5393 f1=0.4762 epoch=322/472 train=31.43s completed=1/10
+chameleon dir-shuffle split=1 seed=43 val=0.4877 acc=0.5000 f1=0.4150 epoch=192/342 train=22.93s completed=2/10
+chameleon dir-shuffle split=2 seed=44 val=0.5439 acc=0.4719 f1=0.4242 epoch=133/283 train=18.01s completed=3/10
+chameleon dir-shuffle split=3 seed=45 val=0.4982 acc=0.4270 f1=0.3405 epoch=180/330 train=21.65s completed=4/10
+chameleon dir-shuffle split=4 seed=46 val=0.4877 acc=0.5056 f1=0.4513 epoch=175/325 train=21.70s completed=5/10
+chameleon dir-shuffle split=5 seed=47 val=0.5158 acc=0.4663 f1=0.4206 epoch=315/465 train=31.72s completed=6/10
+chameleon dir-shuffle split=6 seed=48 val=0.5088 acc=0.5281 f1=0.4563 epoch=276/426 train=29.16s completed=7/10
+chameleon dir-shuffle split=7 seed=49 val=0.5579 acc=0.3764 f1=0.3263 epoch=351/501 train=32.55s completed=8/10
+chameleon dir-shuffle split=8 seed=50 val=0.5228 acc=0.4944 f1=0.4485 epoch=288/438 train=28.19s completed=9/10
+chameleon dir-shuffle split=9 seed=51 val=0.4772 acc=0.4719 f1=0.4222 epoch=225/375 train=23.45s completed=10/10
+Prepared chameleon dir-role-knn in 0.27s
+chameleon dir-role-knn split=0 seed=42 val=0.4667 acc=0.5449 f1=0.4928 epoch=456/606 train=63.95s completed=1/10
+chameleon dir-role-knn split=1 seed=43 val=0.4912 acc=0.5618 f1=0.4863 epoch=246/396 train=41.40s completed=2/10
+chameleon dir-role-knn split=2 seed=44 val=0.5474 acc=0.4551 f1=0.4006 epoch=125/275 train=29.34s completed=3/10
+chameleon dir-role-knn split=3 seed=45 val=0.5088 acc=0.4438 f1=0.3330 epoch=128/278 train=29.69s completed=4/10
+chameleon dir-role-knn split=4 seed=46 val=0.4982 acc=0.5112 f1=0.4455 epoch=189/339 train=36.14s completed=5/10
+chameleon dir-role-knn split=5 seed=47 val=0.4947 acc=0.4888 f1=0.4138 epoch=120/270 train=29.04s completed=6/10
+chameleon dir-role-knn split=6 seed=48 val=0.5158 acc=0.5112 f1=0.4805 epoch=480/630 train=64.34s completed=7/10
+chameleon dir-role-knn split=7 seed=49 val=0.5614 acc=0.4551 f1=0.4127 epoch=182/332 train=36.54s completed=8/10
+chameleon dir-role-knn split=8 seed=50 val=0.4912 acc=0.4045 f1=0.3331 epoch=258/408 train=44.94s completed=9/10
+chameleon dir-role-knn split=9 seed=51 val=0.5088 acc=0.4494 f1=0.3993 epoch=275/425 train=47.03s completed=10/10
+Prepared chameleon role-knn in 0.30s
+chameleon role-knn split=0 seed=42 val=0.4561 acc=0.5056 f1=0.4340 epoch=206/356 train=26.26s completed=1/10
+chameleon role-knn split=1 seed=43 val=0.5053 acc=0.5225 f1=0.4400 epoch=223/373 train=27.81s completed=2/10
+chameleon role-knn split=2 seed=44 val=0.5263 acc=0.4382 f1=0.3620 epoch=120/270 train=20.03s completed=3/10
+chameleon role-knn split=3 seed=45 val=0.5193 acc=0.4494 f1=0.4007 epoch=350/500 train=37.48s completed=4/10
+chameleon role-knn split=4 seed=46 val=0.4702 acc=0.5337 f1=0.4780 epoch=210/360 train=27.14s completed=5/10
+chameleon role-knn split=5 seed=47 val=0.5018 acc=0.4382 f1=0.4061 epoch=286/436 train=32.77s completed=6/10
+chameleon role-knn split=6 seed=48 val=0.5228 acc=0.5112 f1=0.4603 epoch=445/595 train=38.93s completed=7/10
+chameleon role-knn split=7 seed=49 val=0.5333 acc=0.4213 f1=0.3845 epoch=371/521 train=39.33s completed=8/10
+chameleon role-knn split=8 seed=50 val=0.4351 acc=0.4270 f1=0.3181 epoch=127/277 train=20.83s completed=9/10
+chameleon role-knn split=9 seed=51 val=0.4737 acc=0.4551 f1=0.4062 epoch=221/371 train=27.93s completed=10/10
+Prepared chameleon role-knn-deg in 0.11s
+chameleon role-knn-deg split=0 seed=42 val=0.4667 acc=0.4831 f1=0.4325 epoch=302/452 train=34.03s completed=1/10
+chameleon role-knn-deg split=1 seed=43 val=0.4877 acc=0.5449 f1=0.4552 epoch=282/432 train=32.47s completed=2/10
+chameleon role-knn-deg split=2 seed=44 val=0.5263 acc=0.4551 f1=0.4082 epoch=191/341 train=23.41s completed=3/10
+chameleon role-knn-deg split=3 seed=45 val=0.5088 acc=0.4213 f1=0.2947 epoch=122/272 train=17.56s completed=4/10
+chameleon role-knn-deg split=4 seed=46 val=0.4807 acc=0.5000 f1=0.4395 epoch=208/358 train=25.12s completed=5/10
+chameleon role-knn-deg split=5 seed=47 val=0.5158 acc=0.4213 f1=0.3835 epoch=326/476 train=32.30s completed=6/10
+chameleon role-knn-deg split=6 seed=48 val=0.5193 acc=0.5056 f1=0.4384 epoch=356/506 train=36.49s completed=7/10
+chameleon role-knn-deg split=7 seed=49 val=0.5614 acc=0.4270 f1=0.3785 epoch=200/350 train=26.64s completed=8/10
+chameleon role-knn-deg split=8 seed=50 val=0.4351 acc=0.4270 f1=0.3176 epoch=148/298 train=21.79s completed=9/10
+chameleon role-knn-deg split=9 seed=51 val=0.4877 acc=0.4719 f1=0.4241 epoch=258/408 train=26.98s completed=10/10
+Prepared chameleon role-knn-rand in 0.10s
+chameleon role-knn-rand split=0 seed=42 val=0.4772 acc=0.5056 f1=0.4597 epoch=346/496 train=37.79s completed=1/10
+chameleon role-knn-rand split=1 seed=43 val=0.5018 acc=0.5506 f1=0.4780 epoch=349/499 train=36.61s completed=2/10
+chameleon role-knn-rand split=2 seed=44 val=0.5228 acc=0.4719 f1=0.4341 epoch=134/284 train=21.18s completed=3/10
+chameleon role-knn-rand split=3 seed=45 val=0.5088 acc=0.4270 f1=0.3361 epoch=152/302 train=22.08s completed=4/10
+chameleon role-knn-rand split=4 seed=46 val=0.4737 acc=0.5337 f1=0.4466 epoch=191/341 train=26.50s completed=5/10
+chameleon role-knn-rand split=5 seed=47 val=0.5088 acc=0.4607 f1=0.4221 epoch=242/392 train=31.36s completed=6/10
+chameleon role-knn-rand split=6 seed=48 val=0.5088 acc=0.4944 f1=0.4238 epoch=276/426 train=33.49s completed=7/10
+chameleon role-knn-rand split=7 seed=49 val=0.5579 acc=0.4045 f1=0.3418 epoch=211/361 train=28.35s completed=8/10
+chameleon role-knn-rand split=8 seed=50 val=0.5228 acc=0.4944 f1=0.4473 epoch=355/505 train=38.57s completed=9/10
+chameleon role-knn-rand split=9 seed=51 val=0.4807 acc=0.4607 f1=0.4103 epoch=219/369 train=29.62s completed=10/10
+Prepared chameleon rwse in 0.37s
+chameleon rwse split=0 seed=42 val=0.4737 acc=0.4831 f1=0.4425 epoch=565/715 train=45.58s completed=1/10
+chameleon rwse split=1 seed=43 val=0.4947 acc=0.5337 f1=0.4470 epoch=238/388 train=25.31s completed=2/10
+chameleon rwse split=2 seed=44 val=0.5228 acc=0.4494 f1=0.4323 epoch=375/525 train=33.81s completed=3/10
+chameleon rwse split=3 seed=45 val=0.4947 acc=0.4663 f1=0.4019 epoch=245/395 train=25.42s completed=4/10
+chameleon rwse split=4 seed=46 val=0.4842 acc=0.5169 f1=0.4328 epoch=196/346 train=22.59s completed=5/10
+chameleon rwse split=5 seed=47 val=0.5088 acc=0.4719 f1=0.4286 epoch=363/513 train=34.04s completed=6/10
+chameleon rwse split=6 seed=48 val=0.5193 acc=0.5674 f1=0.5141 epoch=335/485 train=30.01s completed=7/10
+chameleon rwse split=7 seed=49 val=0.5509 acc=0.4045 f1=0.3436 epoch=200/350 train=22.06s completed=8/10
+chameleon rwse split=8 seed=50 val=0.5263 acc=0.4719 f1=0.4176 epoch=529/679 train=44.79s completed=9/10
+chameleon rwse split=9 seed=51 val=0.4842 acc=0.4663 f1=0.4194 epoch=346/496 train=31.82s completed=10/10

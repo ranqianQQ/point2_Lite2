@@ -1,0 +1,60 @@
+{
+  "dataset": "squirrel",
+  "structure_encoding": "clr-role",
+  "config": {
+    "graph_file": "squirrel_filtered_directed.npz",
+    "hidden_dim": 128,
+    "orbit_dim": 64,
+    "depth": 2,
+    "learning_rate": 0.0025,
+    "orbit_lr_multiplier": 1.0,
+    "weight_decay": 0.0,
+    "patience": 200,
+    "input_dropout": 0.8,
+    "hidden_dropout": 0.2,
+    "classifier_dropout": 0.8,
+    "pre_project": false,
+    "normalization": "none",
+    "relu": true,
+    "normalize_features": true,
+    "hops": 4,
+    "cache_hops": false
+  },
+  "max_epochs": 2,
+  "splits": [
+    0
+  ],
+  "device": "cuda:0",
+  "torch_version": "2.0.0+cu118",
+  "data_sha256": {
+    "data/squirrel_filtered_directed.npz": "0526e53252f0b052124f7390829c32e923d432acaf64206191a1144a07b39620",
+    "data/random_splits/fixed_splits/squirrel_critical-48-32-splitsx10.npy": "e6220e175e748158ce3fd4816e80bbe5d8c75ea09b860ce577ce47e13ee1a222"
+  },
+  "records": [
+    {
+      "split": 0,
+      "seed": 42,
+      "epochs": 2,
+      "best_epoch": 1,
+      "training_seconds": 0.1815454214811325,
+      "preparation_seconds": 4.917383193969727e-07,
+      "parameters": 1631964,
+      "split_hash": "0af83f17a26be805366d1a46b966eb53534dd4175d004de50ad54cd5083ee89c",
+      "best_val_accuracy": 0.3150492310523987,
+      "test_accuracy": 0.35280898213386536,
+      "test_macro_f1": 0.10431893914937973,
+      "test_prediction_counts": [
+        445,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_cuda_allocated_bytes": 250777088,
+      "peak_cuda_reserved_bytes": 283115520,
+      "graph_preprocessing_seconds": 9.96293893456459
+    }
+  ],
+  "graph_preprocessing_seconds": 9.96293893456459,
+  "graph_preprocessing_shared_with": "clr-role"
+}

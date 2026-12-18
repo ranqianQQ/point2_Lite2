@@ -75,9 +75,12 @@ def pairing_interventions(model, data, test):
 
 
 def train_split(name, device, max_epochs, structure_encoding, split, checkpoint_dir=None,
-                interventions=False):
+                interventions=False, prepared_data=None):
     cfg = CONFIGS[name]
-    data = prepare_graph(name, device, structure_encoding)
+    started_preparation = perf_counter()
+    data = (prepare_graph(name, device, structure_encoding) if prepared_data is None
+            else prepared_data)
+    preparation_seconds = perf_counter() - started_preparation
     x, y = data.features, data.labels
     train, val, test = data.masks[split]
     classes, seed = data.num_classes, 42 + split
@@ -87,6 +90,9 @@ def train_split(name, device, max_epochs, structure_encoding, split, checkpoint_
     groups = [{"params": backbone},
               {"params": model.attention.parameters(), "lr": cfg.learning_rate * cfg.orbit_lr_multiplier}]
     optimizer = torch.optim.Adam(groups, lr=cfg.learning_rate, weight_decay=cfg.weight_decay)
+    is_cuda = torch.device(device).type == "cuda"
+    if is_cuda:
+        torch.cuda.reset_peak_memory_stats(device)
 
     # Keep the dropout sequence independent of parameter initialization.
     torch.manual_seed(seed)
@@ -122,12 +128,16 @@ def train_split(name, device, max_epochs, structure_encoding, split, checkpoint_
     prediction = best_pred[test]
     record = dict(split=split, seed=seed, epochs=epoch, best_epoch=best_epoch,
                 training_seconds=perf_counter() - started,
+                preparation_seconds=preparation_seconds,
                 parameters=sum(p.numel() for p in model.parameters()),
                 split_hash=hashlib.sha256(data.masks[split].cpu().numpy().tobytes()).hexdigest(),
                 best_val_accuracy=best_val,
                 test_accuracy=(prediction == y[test]).float().mean().item(),
                 test_macro_f1=macro_f1(prediction, y[test], classes),
                 test_prediction_counts=torch.bincount(prediction, minlength=classes).tolist())
+    if is_cuda:
+        record["peak_cuda_allocated_bytes"] = torch.cuda.max_memory_allocated(device)
+        record["peak_cuda_reserved_bytes"] = torch.cuda.max_memory_reserved(device)
     if interventions:
         model.load_state_dict(best_state)
         record["interventions"] = pairing_interventions(model, data, test)

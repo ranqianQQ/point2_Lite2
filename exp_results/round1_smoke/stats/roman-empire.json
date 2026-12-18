@@ -1,0 +1,73 @@
+{
+  "dataset": "roman-empire",
+  "structure_encoding": "stats",
+  "config": {
+    "graph_file": "roman_empire.npz",
+    "hidden_dim": 256,
+    "orbit_dim": 32,
+    "depth": 5,
+    "learning_rate": 0.005,
+    "orbit_lr_multiplier": 1.0,
+    "weight_decay": 5e-05,
+    "patience": 200,
+    "input_dropout": 0.5,
+    "hidden_dropout": 0.2,
+    "classifier_dropout": 0.4,
+    "pre_project": true,
+    "normalization": "batch",
+    "relu": true,
+    "normalize_features": false,
+    "hops": 1,
+    "cache_hops": false
+  },
+  "max_epochs": 2,
+  "splits": [
+    0
+  ],
+  "device": "cuda:0",
+  "torch_version": "2.0.0+cu118",
+  "data_sha256": {
+    "data/roman_empire.npz": "a58ba741d123bf892fe5c872138d07463d75a2e9012360b8dd78ac2d4766d428",
+    "data/random_splits/fixed_splits/roman-empire_critical-48-32-splitsx10.npy": "899b397cbe1b8699cbaa52c419d8c837a55e851f1ad0f30867a45071e273596d"
+  },
+  "records": [
+    {
+      "split": 0,
+      "seed": 42,
+      "epochs": 2,
+      "best_epoch": 1,
+      "training_seconds": 0.42680858075618744,
+      "preparation_seconds": 3.8743019104003906e-07,
+      "parameters": 1770788,
+      "split_hash": "5bb8395b6b3465ec913ae4732934663bbbe4bcacd6ff721148cd5ded6d2252c6",
+      "best_val_accuracy": 0.13940981030464172,
+      "test_accuracy": 0.13567174971103668,
+      "test_macro_f1": 0.013273763470351696,
+      "test_prediction_counts": [
+        0,
+        4533,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_cuda_allocated_bytes": 2780718592,
+      "peak_cuda_reserved_bytes": 3273654272,
+      "graph_preprocessing_seconds": 0.903671458363533
+    }
+  ],
+  "graph_preprocessing_seconds": 0.903671458363533,
+  "graph_preprocessing_shared_with": "stats"
+}

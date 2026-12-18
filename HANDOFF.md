@@ -1,6 +1,21 @@
 # point2_Lite2 结构分支交接
 
-更新于 2026-12-18。适合没有聊天记录的接手者。**本轮训练和验证已结束，没有待续跑的作业。下一步是选择新的建模假设。**
+更新于 2026-12-18。**第一轮角色与闭合实验已完成存档；第二轮方向感知与结构角色图实验已在 AutoDL 后台启动。**
+
+## 第二轮（进行中）
+
+按[第二轮方案](research/structure_round2.md)实现 11 个新编码（`dir-stat`、`dir-prop`、`dir-role`、`dir-deg`、`undir-stat`、`dir-shuffle`、`rwse`、`role-knn`、`role-knn-deg`、`role-knn-rand`、`dir-role-knn`），与 `backbone`、`stats`、`closure` 三个基线在 Chameleon-F、Squirrel-F、Actor 的固定十划分上运行（420 次训练）。
+
+- 远端工作目录 `/root/autodl-tmp/point2_structure_round2`（Python 3.8.10、PyTorch 2.0.0+cu118、GTX 1080 Ti），启动脚本 `launch.sh`，输出 `exp_results/round2_20261218/`，结束标记 `round2.done`，汇总 `structure_round2_results.md`，打包 `point2_structure_round2_results.tar.gz`。
+- 本地新增：`models/structure_bank.py`、`models/structure_routes.py`、`run_structure_round2.py`、`summarize_structure_round2.py`、`probe_structure_signals.py`、`tests/test_structure_branch.py`。渲染器 dispatch 与 `GraphOperators.structure_bank` 为新字段；旧编码行为未变（47 项测试通过）。
+- 只读诊断（`probe_structure_signals.py`）：Chameleon/Squirrel 互惠边同配率高于单向边，结构画像 top-10 非邻域同配率高于随机和近度；Actor 上方向与结构均接近随机（负对照）。
+- 运行完成后（`round2.done` 出现）先下载结果包并运行 `python -B summarize_structure_round2.py exp_results/round2_20261218` 核对，再按[可证伪预测](research/structure_round2.md)分析 `dir-*` 相对 `undir-stat`/`dir-shuffle`、`role-knn` 相对 `role-knn-deg`/`role-knn-rand` 的配对差，决定是否进入第三轮（边级门控、全局 PE 组合或方向+角色图的特征交互）。
+
+## 第一轮（已完成）
+
+角色与闭合第一轮的三图实验已完成并存档。
+
+本轮 12 个新变体（含两个机制对照）完成 Chameleon-F、Squirrel-F、Actor 的固定十划分，含新变体 360 次和基线 120 次。Roman-E 队列已停止，保留已完成的 6 次 Backbone。AutoDL 三图作业退出码为 0，已断开 SSH。原始结果和日志已下载并通过 SHA-256 校验，480 个正式划分均通过配置、数据、掩码哈希、种子及早停核查。简单闭合计数以较低显存接近 Stats，按角色条件化的闭合率在 Chameleon-F 提升、在 Squirrel-F 下降。继续研究前优先做同候选的闭合消融。复现汇总可运行 `python -B summarize_role_round.py exp_results/round1_20261218`。[分析](research/role_round1_analysis.md) · [全量结果](research/role_round1_results.md) · [运行记录](research/role_round1.md)
 
 ## 给新 Agent 的启动语
 
@@ -8,7 +23,7 @@
 
 用户看重方法本身的研究价值。图元实例、节点轨道、共享点、共享边、包含关系都是线索，**不限定最终方案**。避免在 27 个矩阵上反复叠加统计量和注意力，也避免做少量实验后长时间围绕同一个弱结果分析。已有文献用于厘清机制与创新边界，无需逐个复现。
 
-## 一分钟了解现状
+## 上一轮共边实验
 
 默认仍为 `stats`。在 Chameleon 与 Actor 各 10 个固定划分上完成了 8 种新配置，共 160 次训练。另复用 20 条历史 Stats 记录。下表是测试准确率均值，单位为 %。完整 Macro-F1、标准差、配对差和原始 JSON 见[实验表](research/results.md)。
 

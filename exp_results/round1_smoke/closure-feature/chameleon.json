@@ -1,0 +1,60 @@
+{
+  "dataset": "chameleon",
+  "structure_encoding": "closure-feature",
+  "config": {
+    "graph_file": "chameleon_filtered_directed.npz",
+    "hidden_dim": 128,
+    "orbit_dim": 32,
+    "depth": 5,
+    "learning_rate": 0.001,
+    "orbit_lr_multiplier": 1.0,
+    "weight_decay": 0.0001,
+    "patience": 150,
+    "input_dropout": 0.8,
+    "hidden_dropout": 0.4,
+    "classifier_dropout": 0.3,
+    "pre_project": true,
+    "normalization": "none",
+    "relu": false,
+    "normalize_features": false,
+    "hops": 1,
+    "cache_hops": false
+  },
+  "max_epochs": 2,
+  "splits": [
+    0
+  ],
+  "device": "cuda:0",
+  "torch_version": "2.0.0+cu118",
+  "data_sha256": {
+    "data/chameleon_filtered_directed.npz": "5a2d40701407188f1661d37a326484b49cc15251e0dedaa7bd380873dac80f21",
+    "data/random_splits/fixed_splits/chameleon_critical-48-32-splitsx10.npy": "2174cc40152f1c5d78b4022d80df652c914d5390f402d20ffd114705799c9b2b"
+  },
+  "records": [
+    {
+      "split": 0,
+      "seed": 42,
+      "epochs": 2,
+      "best_epoch": 2,
+      "training_seconds": 0.08571580052375793,
+      "preparation_seconds": 7.003545761108398e-07,
+      "parameters": 729114,
+      "split_hash": "f37783dd400ac61cda6ed273be063030749eca6c1b85be5ecf6edd2dea1825a7",
+      "best_val_accuracy": 0.2561403512954712,
+      "test_accuracy": 0.2584269642829895,
+      "test_macro_f1": 0.09983383864164352,
+      "test_prediction_counts": [
+        159,
+        0,
+        19,
+        0,
+        0
+      ],
+      "peak_cuda_allocated_bytes": 91220992,
+      "peak_cuda_reserved_bytes": 98566144,
+      "graph_preprocessing_seconds": 0.40129175782203674
+    }
+  ],
+  "graph_preprocessing_seconds": 0.40129175782203674,
+  "graph_preprocessing_shared_with": "closure-feature"
+}

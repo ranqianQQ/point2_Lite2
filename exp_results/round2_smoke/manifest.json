@@ -1,0 +1,30 @@
+{
+  "source_sha256": {
+    "config.py": "8bc1aa2385faf38dda3042459e04d77c1337587cacc6ff0e799e0be97ff59a75",
+    "data.py": "c8321ceefa8629324150d21882d81652382f7df1bf5cef6fc9fbc44041b9527b",
+    "main.py": "3e359282bae0cf405359fe788df7fa66fdf355abd007e188a662377465b304ae",
+    "run_structure_round2.py": "9d5ebd45b6842e487917412579cba326bb7d257023bad11eb9fb3059eb25a0f6",
+    "models\\__init__.py": "09696e5ad9871a4ed825df68bccf968561d9e97bc71926d94e8db189f8c950ca",
+    "models\\diagnostics.py": "0d2349c569bd4ff95ecce3b1ad8f7b818d43a7d7bf6dc37565dd60dad7fe41cd",
+    "models\\extensions.py": "5abc2a8db9c07d5a298cb6ef57974a4c85dc159f627ac36b6131870509ffb1f7",
+    "models\\layers.py": "64c0200e9c49b8060e168f2dc6ee5c821d44dc410aaffa513aeeb02ec08afdbf",
+    "models\\model.py": "6aa2fec5bfe28d1f538e81f4d9324a62c26edb17240dcc93a4f253cf917b7af6",
+    "models\\orbit_factored.py": "641ca93b678a3c5fb558ccfd44794470a8040904ca7a298b2bbeb6bb5df0cfc7",
+    "models\\orbits.py": "d0712dff0a4c29a937e77c6203a380dc145b09e72bc36f5459390d46de349a01",
+    "models\\peers.py": "aec7657ecb125912201aa40cd4bcad55702c68dd2f46b9bac207f69be7f24367",
+    "models\\role_interactions.py": "41f9108cda904f4fce79605f9b93a6b0f52d851a03fc5ae174e65699c636ccdc",
+    "models\\role_tables.py": "d09c0d495921394203c117f4be1174ffb5e152a65b46f4ae807bd8f3d96bed1b",
+    "models\\structure_bank.py": "15d194a6f70346716a46d1641de020887413a23e02ad3d194e8019306426445f",
+    "models\\structure_routes.py": "2f91047c3836207d7b28c801c82af8a79c6d008e3bc100a721c3ddd62627f442"
+  },
+  "max_epochs": 2,
+  "splits": [
+    0
+  ],
+  "python": "3.9.13",
+  "torch": "1.12.0+cu113",
+  "numpy": "1.21.5",
+  "scipy": "1.9.1",
+  "device": "cpu",
+  "gpu": null
+}

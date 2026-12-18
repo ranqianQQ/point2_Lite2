@@ -108,6 +108,34 @@ class EdgeExtensions(nn.Module):
             channels.append(moment)
         return torch.stack(channels, dim=1)
 
+    def pair_moments(self, z, mode):
+        """Exact elementwise products or squared distances of the two extensions."""
+        x = torch.cat((z, z.square()), dim=1)
+        neighbors = torch.sparse.mm(self.adj, x)
+        common = torch.sparse.mm(self.common, x).repeat(2, 1)
+        i, j = self.root, self.partner
+        sums = dict(zip("CLR", (common, neighbors[i] - x[j] - common,
+                                neighbors[j] - x[i] - common)))
+        sizes = dict(zip("CLR", self.sizes.to(z.dtype).unbind()))
+        channels = []
+        for pattern, mass in zip(PATTERNS[3:], self.mass[3:]):
+            a, b = pattern
+            sa, qa = sums[a].chunk(2, dim=1)
+            sb, qb = sums[b].chunk(2, dim=1)
+            na, nb = sizes[a], sizes[b]
+            repeated = int(a == b)
+            valid = (na > 0) & (nb > repeated)
+            product = sa * sb - repeated * qa
+            if mode == "role-product":
+                value = product
+            elif mode == "role-difference":
+                value = ((nb - repeated) * qa + (na - repeated) * qb - 2 * product).clamp_min(0)
+            else:
+                raise ValueError(f"Unknown pair moment: {mode}")
+            channels.append(z.new_zeros(z.shape).index_add_(0, i, value * valid) /
+                            mass.to(z.dtype).clamp_min(1))
+        return torch.stack(channels, dim=1)
+
 
 class ExtensionRoute(BackboneRoute):
     """Replace the orbit bank and its attention with a shared-edge readout."""

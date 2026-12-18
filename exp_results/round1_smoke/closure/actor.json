@@ -1,0 +1,61 @@
+{
+  "dataset": "actor",
+  "structure_encoding": "closure",
+  "config": {
+    "graph_file": "actor/raw",
+    "hidden_dim": 512,
+    "orbit_dim": 32,
+    "depth": 1,
+    "learning_rate": 0.0005,
+    "orbit_lr_multiplier": 0.5,
+    "weight_decay": 0.0,
+    "patience": 100,
+    "input_dropout": 0.1,
+    "hidden_dropout": 0.8,
+    "classifier_dropout": 0.9,
+    "pre_project": false,
+    "normalization": "layer",
+    "relu": true,
+    "normalize_features": false,
+    "hops": 1,
+    "cache_hops": false
+  },
+  "max_epochs": 2,
+  "splits": [
+    0
+  ],
+  "device": "cuda:0",
+  "torch_version": "2.0.0+cu118",
+  "data_sha256": {
+    "data/actor/raw/out1_graph_edges.txt": "997cdce67ea9c29257d3ffe796328391931901cf823830affa453178b60e2c3e",
+    "data/actor/raw/out1_node_feature_label.txt": "1d5cdd094f8b91e770f6decfca85b35cf42f75d1efb51055fd6af16e11820ff8",
+    "data/random_splits/fixed_splits/actor_pyg-48-32-splitsx10.npy": "9668e2f89750f49567b99671d250c1bc9300574298ce6efc910dd76dbb7e8478"
+  },
+  "records": [
+    {
+      "split": 0,
+      "seed": 42,
+      "epochs": 2,
+      "best_epoch": 2,
+      "training_seconds": 0.06759701669216156,
+      "preparation_seconds": 3.129243850708008e-07,
+      "parameters": 1785390,
+      "split_hash": "81701da1656303b0a3ce80eceb092eae57ca49bfd1514592459b8742e0fa327b",
+      "best_val_accuracy": 0.2775493562221527,
+      "test_accuracy": 0.2789473831653595,
+      "test_macro_f1": 0.16368621587753296,
+      "test_prediction_counts": [
+        0,
+        0,
+        57,
+        1150,
+        313
+      ],
+      "peak_cuda_allocated_bytes": 472847360,
+      "peak_cuda_reserved_bytes": 599785472,
+      "graph_preprocessing_seconds": 10.96567477285862
+    }
+  ],
+  "graph_preprocessing_seconds": 10.96567477285862,
+  "graph_preprocessing_shared_with": "clr-role"
+}
