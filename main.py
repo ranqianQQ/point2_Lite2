@@ -141,8 +141,8 @@ def main():
     parser.add_argument("--device", default="cuda:0" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--max-epochs", type=int, default=EPOCHS)
     parser.add_argument("--workers", type=int, default=1, help="Concurrent splits per dataset")
-    parser.add_argument("--structure-encoding", choices=("none", "stats", "profile", "profile-linear", "profile-noglobal"), default="stats",
-                        help="Use the baseline, relation statistics, or cross-relation profile")
+    parser.add_argument("--structure-encoding", choices=("none", "stats", "stats-film", "profile", "profile-linear", "profile-noglobal"), default="stats",
+                        help="Use the baseline, relation statistics, statistics with FiLM, or cross-relation profile")
     args = parser.parse_args()
     if args.max_epochs < 1 or not 1 <= args.workers <= 10:
         parser.error("Use positive epochs and 1 to 10 workers")

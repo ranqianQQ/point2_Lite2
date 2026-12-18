@@ -78,7 +78,7 @@ def load_dataset(name: str, root: Path = ROOT / "data", *, device="cpu",
 
     masks = load_masks(name, root, len(labels))
     features = features.to(device)
-    if structure_encoding not in ("none", "stats", "profile", "profile-linear", "profile-noglobal"):
+    if structure_encoding not in ("none", "stats", "stats-film", "profile", "profile-linear", "profile-noglobal"):
         raise ValueError(f"Unknown structure encoding: {structure_encoding}")
     ops = build_operators(edges, len(labels), name,
                           structure_stats=structure_encoding != "none").to(device)

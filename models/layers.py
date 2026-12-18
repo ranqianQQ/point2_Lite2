@@ -81,7 +81,7 @@ class RouteAttention(nn.Module):
 
     def __init__(self, hidden_dim: int, width: int, structure_encoding: str = "stats"):
         super().__init__()
-        if structure_encoding not in ("none", "stats", "profile", "profile-linear", "profile-noglobal"):
+        if structure_encoding not in ("none", "stats", "stats-film", "profile", "profile-linear", "profile-noglobal"):
             raise ValueError(f"Unknown structure encoding: {structure_encoding}")
         self.structure_encoding = structure_encoding
         self.project = nn.Linear(hidden_dim, width, bias=False)
@@ -100,7 +100,7 @@ class RouteAttention(nn.Module):
         nn.init.constant_(self.router.bias, -3.0)
         # Shared across nodes and relations; zero output starts from the baseline.
         self.structure_score = None
-        if structure_encoding == "stats":
+        if structure_encoding in ("stats", "stats-film"):
             self.structure_score = nn.Sequential(nn.Linear(4, width), nn.ReLU(), nn.Linear(width, 1))
             nn.init.zeros_(self.structure_score[-1].weight)
             nn.init.zeros_(self.structure_score[-1].bias)
@@ -113,6 +113,12 @@ class RouteAttention(nn.Module):
             nn.init.zeros_(self.profile_output.weight)
             nn.init.zeros_(self.profile_output.bias)
             self.structure_scale = nn.Parameter(torch.tensor(1.0))
+        self.structure_film = None
+        if structure_encoding == "stats-film":
+            # Added after the Stats parameters so their seeded initialization stays identical.
+            self.structure_film = nn.Linear(4, 2 * width)
+            nn.init.zeros_(self.structure_film.weight)
+            nn.init.zeros_(self.structure_film.bias)
 
     def propagate(self, x: torch.Tensor, graph: GraphOperators) -> torch.Tensor:
         # Restore the relation-major layout after multiplying only nonempty rows.
@@ -130,7 +136,13 @@ class RouteAttention(nn.Module):
         # The query uses the original multi-hop representation, before routing.
         query = F.normalize(self.query(self.project(hidden)), dim=-1, eps=1e-6)
         active = graph.active
-        values = F.gelu(messages * self.gamma + self.beta)
+        if self.structure_film is None:
+            values = F.gelu(messages * self.gamma + self.beta)
+        else:
+            if graph.structure_stats is None:
+                raise ValueError("Relation structure statistics are required for stats-film encoding")
+            delta_gamma, delta_beta = self.structure_film(graph.structure_stats).chunk(2, dim=-1)
+            values = F.gelu(messages * (self.gamma + delta_gamma) + self.beta + delta_beta)
         keys = F.normalize(self.key(values) + self.role, dim=-1, eps=1e-6)
         scores = self.prior + self.scale * (query.unsqueeze(0) * keys).sum(-1)
         content_scores = scores if return_diagnostics else None
