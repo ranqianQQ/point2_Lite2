@@ -35,7 +35,16 @@ def macro_f1(pred, labels, classes):
     return (2 * correct / counts.clamp_min(1)).mean().item()
 
 
-def train_split(name, device, max_epochs, structure_encoding, split):
+def profile_gradient_norms(model):
+    """Gradient norms after backward, before the next gradient reset."""
+    norms = {}
+    for key, parameter in model.attention.named_parameters():
+        if key.startswith(("profile.", "profile_hidden.", "profile_output.")) or key == "structure_scale":
+            norms[key] = None if parameter.grad is None else parameter.grad.detach().norm().item()
+    return norms
+
+
+def train_split(name, device, max_epochs, structure_encoding, split, checkpoint_dir=None):
     cfg = CONFIGS[name]
     data = prepare_graph(name, device, structure_encoding)
     x, y = data.features, data.labels
@@ -51,6 +60,8 @@ def train_split(name, device, max_epochs, structure_encoding, split):
     # Keep the dropout sequence independent of parameter initialization.
     torch.manual_seed(seed)
     best_val, best_epoch = -1.0, 0
+    best_state = None
+    first_gradients = best_gradients = None
     started = perf_counter()
     for epoch in range(1, max_epochs + 1):
         model.train()
@@ -68,11 +79,17 @@ def train_split(name, device, max_epochs, structure_encoding, split):
             score = (pred[val] == y[val]).float().mean().item()
         if score > best_val:
             best_val, best_epoch, best_pred = score, epoch, pred
+            if checkpoint_dir is not None:
+                best_state = {key: value.detach().cpu().clone() for key, value in model.state_dict().items()}
+                if structure_encoding.startswith("profile"):
+                    best_gradients = profile_gradient_norms(model)
+        if epoch == 1 and checkpoint_dir is not None and structure_encoding.startswith("profile"):
+            first_gradients = profile_gradient_norms(model)
         if epoch - best_epoch >= cfg.patience:
             break
 
     prediction = best_pred[test]
-    return dict(split=split, seed=seed, epochs=epoch, best_epoch=best_epoch,
+    record = dict(split=split, seed=seed, epochs=epoch, best_epoch=best_epoch,
                 training_seconds=perf_counter() - started,
                 parameters=sum(p.numel() for p in model.parameters()),
                 split_hash=hashlib.sha256(data.masks[split].cpu().numpy().tobytes()).hexdigest(),
@@ -80,6 +97,22 @@ def train_split(name, device, max_epochs, structure_encoding, split):
                 test_accuracy=(prediction == y[test]).float().mean().item(),
                 test_macro_f1=macro_f1(prediction, y[test], classes),
                 test_prediction_counts=torch.bincount(prediction, minlength=classes).tolist())
+    if checkpoint_dir is not None:
+        path = checkpoint_dir / f"{name}_split{split}.pt"
+        torch.save(dict(model_state_dict=best_state, split=split, seed=seed,
+                        best_epoch=best_epoch, best_val_accuracy=best_val,
+                        config=asdict(cfg), structure_encoding=structure_encoding), path)
+        record["checkpoint"] = path.name
+        if structure_encoding.startswith("profile"):
+            from models.diagnostics import collect_diagnostics
+            model.load_state_dict(best_state)
+            model.eval()
+            record["diagnostics"] = collect_diagnostics(model, x, data.operators, (train, val, test))
+            record["diagnostics"]["gradient_norms"] = {
+                "first_epoch": first_gradients, "best_epoch": best_gradients,
+                "note": "Training gradients after backward and before the optimizer update for each epoch."
+            }
+    return record
 
 
 def run(name, args, output, map_splits):
@@ -87,7 +120,8 @@ def run(name, args, output, map_splits):
     result = dict(dataset=name, config=asdict(CONFIGS[name]), max_epochs=args.max_epochs,
                   structure_encoding=args.structure_encoding, records=records)
     path = output / f"{name}.json"
-    fit = partial(train_split, name, args.device, args.max_epochs, args.structure_encoding)
+    fit = partial(train_split, name, args.device, args.max_epochs, args.structure_encoding,
+                  checkpoint_dir=output)
     print(f"Training {name}", flush=True)
     for row in map_splits(fit, range(10)):
         records.append(row)
@@ -107,7 +141,7 @@ def main():
     parser.add_argument("--device", default="cuda:0" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--max-epochs", type=int, default=EPOCHS)
     parser.add_argument("--workers", type=int, default=1, help="Concurrent splits per dataset")
-    parser.add_argument("--structure-encoding", choices=("none", "stats", "profile"), default="stats",
+    parser.add_argument("--structure-encoding", choices=("none", "stats", "profile", "profile-linear", "profile-noglobal"), default="stats",
                         help="Use the baseline, relation statistics, or cross-relation profile")
     args = parser.parse_args()
     if args.max_epochs < 1 or not 1 <= args.workers <= 10:

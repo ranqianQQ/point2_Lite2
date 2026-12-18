@@ -81,8 +81,9 @@ class RouteAttention(nn.Module):
 
     def __init__(self, hidden_dim: int, width: int, structure_encoding: str = "stats"):
         super().__init__()
-        if structure_encoding not in ("none", "stats", "profile"):
+        if structure_encoding not in ("none", "stats", "profile", "profile-linear", "profile-noglobal"):
             raise ValueError(f"Unknown structure encoding: {structure_encoding}")
+        self.structure_encoding = structure_encoding
         self.project = nn.Linear(hidden_dim, width, bias=False)
         self.output = nn.Linear(width, hidden_dim, bias=False)
         nn.init.zeros_(self.output.weight)
@@ -104,7 +105,7 @@ class RouteAttention(nn.Module):
             nn.init.zeros_(self.structure_score[-1].weight)
             nn.init.zeros_(self.structure_score[-1].bias)
         self.profile = None
-        if structure_encoding == "profile":
+        if structure_encoding in ("profile", "profile-linear", "profile-noglobal"):
             self.profile = nn.Sequential(nn.Linear(NUM_RELATIONS * 4, width), nn.ReLU(),
                                          nn.Linear(width, width), nn.ReLU())
             self.profile_hidden = nn.Linear(4 + 2 * width, width)
@@ -121,7 +122,7 @@ class RouteAttention(nn.Module):
         return messages.view(NUM_RELATIONS, x.size(0), -1)
 
     def forward(self, hidden: torch.Tensor, own: torch.Tensor, zero: torch.Tensor,
-                graph: GraphOperators) -> torch.Tensor:
+                graph: GraphOperators, *, return_diagnostics: bool = False):
         fraction = self.router(torch.cat((zero, hidden, hidden - zero), dim=1)).sigmoid()
         base = torch.lerp(hidden, zero, fraction)
 
@@ -132,25 +133,48 @@ class RouteAttention(nn.Module):
         values = F.gelu(messages * self.gamma + self.beta)
         keys = F.normalize(self.key(values) + self.role, dim=-1, eps=1e-6)
         scores = self.prior + self.scale * (query.unsqueeze(0) * keys).sum(-1)
+        content_scores = scores if return_diagnostics else None
+        raw = transformed = bias = None
         if self.structure_score is not None:
             if graph.structure_stats is None:
                 raise ValueError("Relation structure statistics are required for stats encoding")
-            scores = scores + self.structure_score(graph.structure_stats).squeeze(-1)
+            raw = self.structure_score(graph.structure_stats).squeeze(-1)
+            transformed = bias = raw
+            scores = scores + bias
         if self.profile is not None:
             if graph.structure_stats is None:
                 raise ValueError("Relation structure statistics are required for profile encoding")
             stats = graph.structure_stats
             profile = self.profile(stats.permute(1, 0, 2).reshape(stats.size(1), -1))
+            if self.structure_encoding == "profile-noglobal":
+                profile = torch.zeros_like(profile)
             # Split the first affine layer to avoid a large expanded concatenation.
             weight = self.profile_hidden.weight
             width = profile.size(-1)
             encoded = (F.linear(stats, weight[:, :4], self.profile_hidden.bias)
                        + F.linear(profile, weight[:, 4:4 + width]).unsqueeze(0)
                        + F.linear(self.role, weight[:, 4 + width:]))
-            structural = self.profile_output(F.relu(encoded)).squeeze(-1)
-            scores = scores + self.structure_scale * structural.tanh()
+            raw = self.profile_output(F.relu(encoded)).squeeze(-1)
+            transformed = raw if self.structure_encoding == "profile-linear" else raw.tanh()
+            bias = self.structure_scale * transformed
+            scores = scores + bias
         scores = scores.masked_fill(~active, torch.finfo(scores.dtype).min)
         weights = scores.softmax(dim=0) * active
         context = (weights.unsqueeze(-1) * values).sum(dim=0)
         gate = self.gate(torch.cat((base, context), dim=1)).sigmoid()
-        return base + gate * self.output(context)
+        output = base + gate * self.output(context)
+        if not return_diagnostics:
+            return output
+        content_masked = content_scores.masked_fill(~active, torch.finfo(content_scores.dtype).min)
+        content_weights = content_masked.softmax(dim=0) * active
+        diagnostics = dict(
+            raw=None if raw is None else raw.detach(),
+            transformed=None if transformed is None else transformed.detach(),
+            bias=None if bias is None else bias.detach(),
+            content_scores=content_scores.detach(),
+            content_weights=content_weights.detach(),
+            weights=weights.detach(),
+            active=active.detach(),
+            scale=None if self.profile is None else self.structure_scale.detach(),
+        )
+        return output, diagnostics

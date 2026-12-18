@@ -1,0 +1,1458 @@
+{
+  "dataset": "chameleon",
+  "source": "exp_results\\20261217_221745_736190\\chameleon.json",
+  "device": "cuda:0",
+  "note": "Fixed checkpoint interventions, not retrained variants.",
+  "records": [
+    {
+      "split": 0,
+      "seed": 42,
+      "best_epoch": 537,
+      "structure_scale": 0.53847736120224,
+      "original": {
+        "accuracy": 0.48876404762268066,
+        "macro_f1": 0.4435853064060211,
+        "prediction_counts": [
+          48,
+          9,
+          54,
+          43,
+          24
+        ]
+      },
+      "without_global_profile": {
+        "accuracy": 0.48876404762268066,
+        "macro_f1": 0.4435853064060211,
+        "prediction_counts": [
+          48,
+          9,
+          54,
+          43,
+          24
+        ]
+      },
+      "without_any_structure_bias": {
+        "accuracy": 0.48876404762268066,
+        "macro_f1": 0.4435853064060211,
+        "prediction_counts": [
+          48,
+          9,
+          54,
+          43,
+          24
+        ]
+      },
+      "groups": {
+        "all": {
+          "profile_l2_mean": 4.575753700919449e-05,
+          "profile_l2_max": 4.575753700919449e-05,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.5,
+          "without_global_profile": {
+            "nodes": 890,
+            "competitive_nodes": 890,
+            "attention_tv_mean": 0.0,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 0.0,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 0.0
+          },
+          "without_any_structure_bias": {
+            "nodes": 890,
+            "competitive_nodes": 890,
+            "attention_tv_mean": 0.0021889086347073317,
+            "attention_top1_change_rate": 0.003370786551386118,
+            "centered_bias_difference_abs_mean": 0.0064525967463850975,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 0.001007226062938571
+          }
+        },
+        "train": {
+          "profile_l2_mean": 4.5757533371215686e-05,
+          "profile_l2_max": 4.575753700919449e-05,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.4999999701976776,
+          "without_global_profile": {
+            "nodes": 427,
+            "competitive_nodes": 427,
+            "attention_tv_mean": 0.0,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 0.0,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 0.0
+          },
+          "without_any_structure_bias": {
+            "nodes": 427,
+            "competitive_nodes": 427,
+            "attention_tv_mean": 0.002126507693901658,
+            "attention_top1_change_rate": 0.004683840554207563,
+            "centered_bias_difference_abs_mean": 0.006376771256327629,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 0.0008564192103222013
+          }
+        },
+        "validation": {
+          "profile_l2_mean": 4.57575406471733e-05,
+          "profile_l2_max": 4.575753700919449e-05,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.5,
+          "without_global_profile": {
+            "nodes": 285,
+            "competitive_nodes": 285,
+            "attention_tv_mean": 0.0,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 0.0,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 0.0
+          },
+          "without_any_structure_bias": {
+            "nodes": 285,
+            "competitive_nodes": 285,
+            "attention_tv_mean": 0.0022940177004784346,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 0.006429963279515505,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 0.0011034945491701365
+          }
+        },
+        "test": {
+          "profile_l2_mean": 4.575753700919449e-05,
+          "profile_l2_max": 4.575753700919449e-05,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.5,
+          "without_global_profile": {
+            "nodes": 178,
+            "competitive_nodes": 178,
+            "attention_tv_mean": 0.0,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 0.0,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 0.0
+          },
+          "without_any_structure_bias": {
+            "nodes": 178,
+            "competitive_nodes": 178,
+            "attention_tv_mean": 0.0021703082602471113,
+            "attention_top1_change_rate": 0.00561797758564353,
+            "centered_bias_difference_abs_mean": 0.006671739276498556,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 0.0012148553505539894
+          }
+        }
+      }
+    },
+    {
+      "split": 1,
+      "seed": 43,
+      "best_epoch": 223,
+      "structure_scale": 0.787784218788147,
+      "original": {
+        "accuracy": 0.5449438095092773,
+        "macro_f1": 0.4823324382305145,
+        "prediction_counts": [
+          72,
+          3,
+          49,
+          30,
+          24
+        ]
+      },
+      "without_global_profile": {
+        "accuracy": 0.5449438095092773,
+        "macro_f1": 0.4823324382305145,
+        "prediction_counts": [
+          72,
+          3,
+          49,
+          30,
+          24
+        ]
+      },
+      "without_any_structure_bias": {
+        "accuracy": 0.5449438095092773,
+        "macro_f1": 0.4823324382305145,
+        "prediction_counts": [
+          72,
+          3,
+          49,
+          30,
+          24
+        ]
+      },
+      "groups": {
+        "all": {
+          "profile_l2_mean": 0.018695341423153877,
+          "profile_l2_max": 0.018809305503964424,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.5024929642677307,
+          "without_global_profile": {
+            "nodes": 890,
+            "competitive_nodes": 890,
+            "attention_tv_mean": 1.6300001348668047e-08,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 1.7255941120453144e-09,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 4.8323713031095394e-08
+          },
+          "without_any_structure_bias": {
+            "nodes": 890,
+            "competitive_nodes": 890,
+            "attention_tv_mean": 3.180095518473536e-05,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 8.439415250904858e-05,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 1.3448047297970334e-07
+          }
+        },
+        "train": {
+          "profile_l2_mean": 0.018694639205932617,
+          "profile_l2_max": 0.018809305503964424,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.5023419260978699,
+          "without_global_profile": {
+            "nodes": 427,
+            "competitive_nodes": 427,
+            "attention_tv_mean": 1.5201528924535523e-08,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 1.7312113964607079e-09,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 4.575214873625555e-08
+          },
+          "without_any_structure_bias": {
+            "nodes": 427,
+            "competitive_nodes": 427,
+            "attention_tv_mean": 3.157077662763186e-05,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 8.490580512443557e-05,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 1.2980150643215893e-07
+          }
+        },
+        "validation": {
+          "profile_l2_mean": 0.0186914149671793,
+          "profile_l2_max": 0.018809305503964424,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.5031798481941223,
+          "without_global_profile": {
+            "nodes": 285,
+            "competitive_nodes": 285,
+            "attention_tv_mean": 1.6293780547016468e-08,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 1.655894532603952e-09,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 5.181552253930022e-08
+          },
+          "without_any_structure_bias": {
+            "nodes": 285,
+            "competitive_nodes": 285,
+            "attention_tv_mean": 3.2010248105507344e-05,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 8.347225957550108e-05,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 1.4294528227765113e-07
+          }
+        },
+        "test": {
+          "profile_l2_mean": 0.01870330236852169,
+          "profile_l2_max": 0.018807925283908844,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.5017555952072144,
+          "without_global_profile": {
+            "nodes": 178,
+            "competitive_nodes": 178,
+            "attention_tv_mean": 1.894506063138124e-08,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 1.8203197837962648e-09,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 4.890176086291831e-08
+          },
+          "without_any_structure_bias": {
+            "nodes": 178,
+            "competitive_nodes": 178,
+            "attention_tv_mean": 3.201802974217571e-05,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 8.462926052743569e-05,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 1.3215154126555717e-07
+          }
+        }
+      }
+    },
+    {
+      "split": 2,
+      "seed": 44,
+      "best_epoch": 243,
+      "structure_scale": 0.7700063586235046,
+      "original": {
+        "accuracy": 0.47752809524536133,
+        "macro_f1": 0.4509851634502411,
+        "prediction_counts": [
+          49,
+          13,
+          66,
+          32,
+          18
+        ]
+      },
+      "without_global_profile": {
+        "accuracy": 0.47752809524536133,
+        "macro_f1": 0.4509851634502411,
+        "prediction_counts": [
+          49,
+          13,
+          66,
+          32,
+          18
+        ]
+      },
+      "without_any_structure_bias": {
+        "accuracy": 0.47752809524536133,
+        "macro_f1": 0.4509851634502411,
+        "prediction_counts": [
+          49,
+          13,
+          66,
+          32,
+          18
+        ]
+      },
+      "groups": {
+        "all": {
+          "profile_l2_mean": 0.024209527298808098,
+          "profile_l2_max": 0.024227699264883995,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.5626404285430908,
+          "without_global_profile": {
+            "nodes": 890,
+            "competitive_nodes": 890,
+            "attention_tv_mean": 1.3937853093892727e-09,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 5.029162503111806e-11,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 2.5755150900863555e-08
+          },
+          "without_any_structure_bias": {
+            "nodes": 890,
+            "competitive_nodes": 890,
+            "attention_tv_mean": 7.23675952940539e-07,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 1.7887739431898808e-06,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 4.9868035034705827e-08
+          }
+        },
+        "train": {
+          "profile_l2_mean": 0.024209296330809593,
+          "profile_l2_max": 0.02422684244811535,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.5628659129142761,
+          "without_global_profile": {
+            "nodes": 427,
+            "competitive_nodes": 427,
+            "attention_tv_mean": 1.5555170485015424e-09,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 5.06950974255016e-11,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 2.511997188037185e-08
+          },
+          "without_any_structure_bias": {
+            "nodes": 427,
+            "competitive_nodes": 427,
+            "attention_tv_mean": 7.132094879125361e-07,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 1.762334818522504e-06,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 5.0518249139486215e-08
+          }
+        },
+        "validation": {
+          "profile_l2_mean": 0.02420932427048683,
+          "profile_l2_max": 0.024227699264883995,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.5637061595916748,
+          "without_global_profile": {
+            "nodes": 285,
+            "competitive_nodes": 285,
+            "attention_tv_mean": 1.4114591717628855e-09,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 4.861333904870868e-11,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 2.6209706405211364e-08
+          },
+          "without_any_structure_bias": {
+            "nodes": 285,
+            "competitive_nodes": 285,
+            "attention_tv_mean": 7.466881584150542e-07,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 1.8244604689243715e-06,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 5.1065889294932276e-08
+          }
+        },
+        "test": {
+          "profile_l2_mean": 0.02421039342880249,
+          "profile_l2_max": 0.024227524176239967,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.5603932738304138,
+          "without_global_profile": {
+            "nodes": 178,
+            "competitive_nodes": 178,
+            "attention_tv_mean": 9.77512626398891e-10,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 5.2084239698935164e-11,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 2.655106534632523e-08
+          },
+          "without_any_structure_bias": {
+            "nodes": 178,
+            "competitive_nodes": 178,
+            "attention_tv_mean": 7.11938241693133e-07,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 1.793970113794785e-06,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 4.639032979980584e-08
+          }
+        }
+      }
+    },
+    {
+      "split": 3,
+      "seed": 45,
+      "best_epoch": 128,
+      "structure_scale": 0.8751119375228882,
+      "original": {
+        "accuracy": 0.42134833335876465,
+        "macro_f1": 0.2884431481361389,
+        "prediction_counts": [
+          74,
+          2,
+          60,
+          0,
+          42
+        ]
+      },
+      "without_global_profile": {
+        "accuracy": 0.42134833335876465,
+        "macro_f1": 0.2884431481361389,
+        "prediction_counts": [
+          74,
+          2,
+          60,
+          0,
+          42
+        ]
+      },
+      "without_any_structure_bias": {
+        "accuracy": 0.42134833335876465,
+        "macro_f1": 0.2884431481361389,
+        "prediction_counts": [
+          74,
+          2,
+          60,
+          0,
+          42
+        ]
+      },
+      "groups": {
+        "all": {
+          "profile_l2_mean": 0.11173883080482483,
+          "profile_l2_max": 0.12238150835037231,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.45112359523773193,
+          "without_global_profile": {
+            "nodes": 890,
+            "competitive_nodes": 890,
+            "attention_tv_mean": 4.1128183170258126e-07,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 1.502320856161532e-06,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 5.1664127198591814e-08
+          },
+          "without_any_structure_bias": {
+            "nodes": 890,
+            "competitive_nodes": 890,
+            "attention_tv_mean": 0.0002309096889803186,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 0.0007685729651711881,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 2.7295566269458504e-06
+          }
+        },
+        "train": {
+          "profile_l2_mean": 0.1117037832736969,
+          "profile_l2_max": 0.12238150835037231,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.45162469148635864,
+          "without_global_profile": {
+            "nodes": 427,
+            "competitive_nodes": 427,
+            "attention_tv_mean": 4.1771315295591194e-07,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 1.518269414191309e-06,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 5.366751665292213e-08
+          },
+          "without_any_structure_bias": {
+            "nodes": 427,
+            "competitive_nodes": 427,
+            "attention_tv_mean": 0.00023217260604724288,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 0.0007763128378428519,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 3.002737457791227e-06
+          }
+        },
+        "validation": {
+          "profile_l2_mean": 0.11166362464427948,
+          "profile_l2_max": 0.12194043397903442,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.4505482614040375,
+          "without_global_profile": {
+            "nodes": 285,
+            "competitive_nodes": 285,
+            "attention_tv_mean": 3.979611165050301e-07,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 1.478272906751954e-06,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 5.032181249475798e-08
+          },
+          "without_any_structure_bias": {
+            "nodes": 285,
+            "competitive_nodes": 285,
+            "attention_tv_mean": 0.00022538354096468538,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 0.0007569901645183563,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 2.4267765184049495e-06
+          }
+        },
+        "test": {
+          "profile_l2_mean": 0.11194327473640442,
+          "profile_l2_max": 0.12196403741836548,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.4508427083492279,
+          "without_global_profile": {
+            "nodes": 178,
+            "competitive_nodes": 178,
+            "attention_tv_mean": 4.171818659415294e-07,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 1.50271614529629e-06,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 4.9007450542148945e-08
+          },
+          "without_any_structure_bias": {
+            "nodes": 178,
+            "competitive_nodes": 178,
+            "attention_tv_mean": 0.00023672809766139835,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 0.0007686223252676427,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 2.5590181849111104e-06
+          }
+        }
+      }
+    },
+    {
+      "split": 4,
+      "seed": 46,
+      "best_epoch": 145,
+      "structure_scale": 0.8591780662536621,
+      "original": {
+        "accuracy": 0.5393258333206177,
+        "macro_f1": 0.45134398341178894,
+        "prediction_counts": [
+          70,
+          1,
+          62,
+          20,
+          25
+        ]
+      },
+      "without_global_profile": {
+        "accuracy": 0.5393258333206177,
+        "macro_f1": 0.45134398341178894,
+        "prediction_counts": [
+          70,
+          1,
+          62,
+          20,
+          25
+        ]
+      },
+      "without_any_structure_bias": {
+        "accuracy": 0.5393258333206177,
+        "macro_f1": 0.45134398341178894,
+        "prediction_counts": [
+          70,
+          1,
+          62,
+          20,
+          25
+        ]
+      },
+      "groups": {
+        "all": {
+          "profile_l2_mean": 0.11424054950475693,
+          "profile_l2_max": 0.12015344947576523,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.5286166071891785,
+          "without_global_profile": {
+            "nodes": 890,
+            "competitive_nodes": 890,
+            "attention_tv_mean": 4.5455601593857864e-07,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 1.1383926903363317e-06,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 4.045707058253356e-08
+          },
+          "without_any_structure_bias": {
+            "nodes": 890,
+            "competitive_nodes": 890,
+            "attention_tv_mean": 0.0009135123109444976,
+            "attention_top1_change_rate": 0.002247191034257412,
+            "centered_bias_difference_abs_mean": 0.0024701112415641546,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 1.8329508293390973e-06
+          }
+        },
+        "train": {
+          "profile_l2_mean": 0.11428284645080566,
+          "profile_l2_max": 0.11993955820798874,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.5293471813201904,
+          "without_global_profile": {
+            "nodes": 427,
+            "competitive_nodes": 427,
+            "attention_tv_mean": 4.551171173261537e-07,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 1.1444147958172834e-06,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 4.1868400302291775e-08
+          },
+          "without_any_structure_bias": {
+            "nodes": 427,
+            "competitive_nodes": 427,
+            "attention_tv_mean": 0.0009116344153881073,
+            "attention_top1_change_rate": 0.0023419202771037817,
+            "centered_bias_difference_abs_mean": 0.002485828008502722,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 1.757344875841227e-06
+          }
+        },
+        "validation": {
+          "profile_l2_mean": 0.11427082866430283,
+          "profile_l2_max": 0.12015344947576523,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.5289473533630371,
+          "without_global_profile": {
+            "nodes": 285,
+            "competitive_nodes": 285,
+            "attention_tv_mean": 4.403203490710439e-07,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 1.115308805310633e-06,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 3.7114514128688825e-08
+          },
+          "without_any_structure_bias": {
+            "nodes": 285,
+            "competitive_nodes": 285,
+            "attention_tv_mean": 0.0009021114092320204,
+            "attention_top1_change_rate": 0.003508772002533078,
+            "centered_bias_difference_abs_mean": 0.0024339337833225727,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 1.8803602870320901e-06
+          }
+        },
+        "test": {
+          "profile_l2_mean": 0.11409060657024384,
+          "profile_l2_max": 0.11945255845785141,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.526334285736084,
+          "without_global_profile": {
+            "nodes": 178,
+            "competitive_nodes": 178,
+            "attention_tv_mean": 4.760029526096332e-07,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 1.1610486581048463e-06,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 4.242331286263834e-08
+          },
+          "without_any_structure_bias": {
+            "nodes": 178,
+            "competitive_nodes": 178,
+            "attention_tv_mean": 0.000936271040700376,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 0.002490708837285638,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 1.9384119696042035e-06
+          }
+        }
+      }
+    },
+    {
+      "split": 5,
+      "seed": 47,
+      "best_epoch": 570,
+      "structure_scale": 0.5097609162330627,
+      "original": {
+        "accuracy": 0.45505619049072266,
+        "macro_f1": 0.43834206461906433,
+        "prediction_counts": [
+          43,
+          20,
+          61,
+          31,
+          23
+        ]
+      },
+      "without_global_profile": {
+        "accuracy": 0.45505619049072266,
+        "macro_f1": 0.43834206461906433,
+        "prediction_counts": [
+          43,
+          20,
+          61,
+          31,
+          23
+        ]
+      },
+      "without_any_structure_bias": {
+        "accuracy": 0.45505619049072266,
+        "macro_f1": 0.43834206461906433,
+        "prediction_counts": [
+          43,
+          20,
+          61,
+          31,
+          23
+        ]
+      },
+      "groups": {
+        "all": {
+          "profile_l2_mean": 1.6978626149466436e-07,
+          "profile_l2_max": 1.6978626149466436e-07,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.46875,
+          "without_global_profile": {
+            "nodes": 890,
+            "competitive_nodes": 890,
+            "attention_tv_mean": 0.0,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 0.0,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 0.0
+          },
+          "without_any_structure_bias": {
+            "nodes": 890,
+            "competitive_nodes": 890,
+            "attention_tv_mean": 1.5216565998343867e-06,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 3.7102495298313443e-06,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 6.832234475950827e-07
+          }
+        },
+        "train": {
+          "profile_l2_mean": 1.6978624728380964e-07,
+          "profile_l2_max": 1.6978626149466436e-07,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.4687499701976776,
+          "without_global_profile": {
+            "nodes": 427,
+            "competitive_nodes": 427,
+            "attention_tv_mean": 0.0,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 0.0,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 0.0
+          },
+          "without_any_structure_bias": {
+            "nodes": 427,
+            "competitive_nodes": 427,
+            "attention_tv_mean": 1.5418377188325394e-06,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 3.688008746394189e-06,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 4.626688223652309e-07
+          }
+        },
+        "validation": {
+          "profile_l2_mean": 1.6978626149466436e-07,
+          "profile_l2_max": 1.6978626149466436e-07,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.46875,
+          "without_global_profile": {
+            "nodes": 285,
+            "competitive_nodes": 285,
+            "attention_tv_mean": 0.0,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 0.0,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 0.0
+          },
+          "without_any_structure_bias": {
+            "nodes": 285,
+            "competitive_nodes": 285,
+            "attention_tv_mean": 1.5113868130356423e-06,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 3.7284937661752338e-06,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 8.329435559062404e-07
+          }
+        },
+        "test": {
+          "profile_l2_mean": 1.6978626149466436e-07,
+          "profile_l2_max": 1.6978626149466436e-07,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.46875,
+          "without_global_profile": {
+            "nodes": 178,
+            "competitive_nodes": 178,
+            "attention_tv_mean": 0.0,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 0.0,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 0.0
+          },
+          "without_any_structure_bias": {
+            "nodes": 178,
+            "competitive_nodes": 178,
+            "attention_tv_mean": 1.4896880884407437e-06,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 3.735711061381153e-06,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 9.72586462921754e-07
+          }
+        }
+      }
+    },
+    {
+      "split": 6,
+      "seed": 48,
+      "best_epoch": 329,
+      "structure_scale": 0.7463010549545288,
+      "original": {
+        "accuracy": 0.533707857131958,
+        "macro_f1": 0.5037418007850647,
+        "prediction_counts": [
+          56,
+          21,
+          44,
+          31,
+          26
+        ]
+      },
+      "without_global_profile": {
+        "accuracy": 0.533707857131958,
+        "macro_f1": 0.5037418007850647,
+        "prediction_counts": [
+          56,
+          21,
+          44,
+          31,
+          26
+        ]
+      },
+      "without_any_structure_bias": {
+        "accuracy": 0.533707857131958,
+        "macro_f1": 0.5037418007850647,
+        "prediction_counts": [
+          56,
+          21,
+          44,
+          31,
+          26
+        ]
+      },
+      "groups": {
+        "all": {
+          "profile_l2_mean": 0.009746872819960117,
+          "profile_l2_max": 0.009748823940753937,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.46875,
+          "without_global_profile": {
+            "nodes": 890,
+            "competitive_nodes": 890,
+            "attention_tv_mean": 9.109948706509385e-08,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 6.531670919684984e-07,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 7.00771067840833e-08
+          },
+          "without_any_structure_bias": {
+            "nodes": 890,
+            "competitive_nodes": 890,
+            "attention_tv_mean": 0.014268257655203342,
+            "attention_top1_change_rate": 0.030337078496813774,
+            "centered_bias_difference_abs_mean": 0.09385219216346741,
+            "prediction_change_rate": 0.002247191034257412,
+            "prediction_changes": 2,
+            "logit_difference_abs_mean": 0.0022531559225171804
+          }
+        },
+        "train": {
+          "profile_l2_mean": 0.009746918454766273,
+          "profile_l2_max": 0.009748823940753937,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.4687499701976776,
+          "without_global_profile": {
+            "nodes": 427,
+            "competitive_nodes": 427,
+            "attention_tv_mean": 9.646880272384806e-08,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 6.631680662394501e-07,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 7.45943538049687e-08
+          },
+          "without_any_structure_bias": {
+            "nodes": 427,
+            "competitive_nodes": 427,
+            "attention_tv_mean": 0.015372717753052711,
+            "attention_top1_change_rate": 0.028103042393922806,
+            "centered_bias_difference_abs_mean": 0.09696847200393677,
+            "prediction_change_rate": 0.0023419202771037817,
+            "prediction_changes": 1,
+            "logit_difference_abs_mean": 0.002460316987708211
+          }
+        },
+        "validation": {
+          "profile_l2_mean": 0.009746884927153587,
+          "profile_l2_max": 0.009748820215463638,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.46875,
+          "without_global_profile": {
+            "nodes": 285,
+            "competitive_nodes": 285,
+            "attention_tv_mean": 8.70629648375143e-08,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 6.509357035611174e-07,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 6.917407091577843e-08
+          },
+          "without_any_structure_bias": {
+            "nodes": 285,
+            "competitive_nodes": 285,
+            "attention_tv_mean": 0.013751097023487091,
+            "attention_top1_change_rate": 0.028070176020264626,
+            "centered_bias_difference_abs_mean": 0.09351149946451187,
+            "prediction_change_rate": 0.003508772002533078,
+            "prediction_changes": 1,
+            "logit_difference_abs_mean": 0.0022084510419517756
+          }
+        },
+        "test": {
+          "profile_l2_mean": 0.009746743366122246,
+          "profile_l2_max": 0.009748820215463638,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.46875,
+          "without_global_profile": {
+            "nodes": 178,
+            "competitive_nodes": 178,
+            "attention_tv_mean": 8.468211376566614e-08,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 6.335517355182674e-07,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 6.068665214797875e-08
+          },
+          "without_any_structure_bias": {
+            "nodes": 178,
+            "competitive_nodes": 178,
+            "attention_tv_mean": 0.012446834705770016,
+            "attention_top1_change_rate": 0.03932584449648857,
+            "centered_bias_difference_abs_mean": 0.08718216419219971,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 0.0018277789931744337
+          }
+        }
+      }
+    },
+    {
+      "split": 7,
+      "seed": 49,
+      "best_epoch": 403,
+      "structure_scale": 0.6375417113304138,
+      "original": {
+        "accuracy": 0.3988763988018036,
+        "macro_f1": 0.35141733288764954,
+        "prediction_counts": [
+          51,
+          2,
+          73,
+          35,
+          17
+        ]
+      },
+      "without_global_profile": {
+        "accuracy": 0.3988763988018036,
+        "macro_f1": 0.35141733288764954,
+        "prediction_counts": [
+          51,
+          2,
+          73,
+          35,
+          17
+        ]
+      },
+      "without_any_structure_bias": {
+        "accuracy": 0.3988763988018036,
+        "macro_f1": 0.35141733288764954,
+        "prediction_counts": [
+          51,
+          2,
+          73,
+          35,
+          17
+        ]
+      },
+      "groups": {
+        "all": {
+          "profile_l2_mean": 0.0012175260344520211,
+          "profile_l2_max": 0.0012175259180366993,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.5,
+          "without_global_profile": {
+            "nodes": 890,
+            "competitive_nodes": 890,
+            "attention_tv_mean": 0.0,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 5.0327931926108516e-12,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 0.0
+          },
+          "without_any_structure_bias": {
+            "nodes": 890,
+            "competitive_nodes": 890,
+            "attention_tv_mean": 0.0029840534552931786,
+            "attention_top1_change_rate": 0.007865168154239655,
+            "centered_bias_difference_abs_mean": 0.008225386962294579,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 0.0009223718079738319
+          }
+        },
+        "train": {
+          "profile_l2_mean": 0.0012175256852060556,
+          "profile_l2_max": 0.0012175259180366993,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.4999999701976776,
+          "without_global_profile": {
+            "nodes": 427,
+            "competitive_nodes": 427,
+            "attention_tv_mean": 0.0,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 5.983312369867155e-12,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 0.0
+          },
+          "without_any_structure_bias": {
+            "nodes": 427,
+            "competitive_nodes": 427,
+            "attention_tv_mean": 0.0028609763830900192,
+            "attention_top1_change_rate": 0.0070257605984807014,
+            "centered_bias_difference_abs_mean": 0.008302535861730576,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 0.000859075749758631
+          }
+        },
+        "validation": {
+          "profile_l2_mean": 0.0012175259180366993,
+          "profile_l2_max": 0.0012175259180366993,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.5,
+          "without_global_profile": {
+            "nodes": 285,
+            "competitive_nodes": 285,
+            "attention_tv_mean": 0.0,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 4.894293303969732e-12,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 0.0
+          },
+          "without_any_structure_bias": {
+            "nodes": 285,
+            "competitive_nodes": 285,
+            "attention_tv_mean": 0.0031683200504630804,
+            "attention_top1_change_rate": 0.010526316240429878,
+            "centered_bias_difference_abs_mean": 0.008191526867449284,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 0.0010061990469694138
+          }
+        },
+        "test": {
+          "profile_l2_mean": 0.0012175258016213775,
+          "profile_l2_max": 0.0012175259180366993,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.5,
+          "without_global_profile": {
+            "nodes": 178,
+            "competitive_nodes": 178,
+            "attention_tv_mean": 0.0,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 3.016535589026037e-12,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 0.0
+          },
+          "without_any_structure_bias": {
+            "nodes": 178,
+            "competitive_nodes": 178,
+            "attention_tv_mean": 0.0029842653311789036,
+            "attention_top1_change_rate": 0.00561797758564353,
+            "centered_bias_difference_abs_mean": 0.008097511716187,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 0.0009399934788234532
+          }
+        }
+      }
+    },
+    {
+      "split": 8,
+      "seed": 50,
+      "best_epoch": 285,
+      "structure_scale": 0.733350396156311,
+      "original": {
+        "accuracy": 0.5,
+        "macro_f1": 0.44011297821998596,
+        "prediction_counts": [
+          62,
+          8,
+          54,
+          29,
+          25
+        ]
+      },
+      "without_global_profile": {
+        "accuracy": 0.5,
+        "macro_f1": 0.44011297821998596,
+        "prediction_counts": [
+          62,
+          8,
+          54,
+          29,
+          25
+        ]
+      },
+      "without_any_structure_bias": {
+        "accuracy": 0.5,
+        "macro_f1": 0.44011297821998596,
+        "prediction_counts": [
+          62,
+          8,
+          54,
+          29,
+          25
+        ]
+      },
+      "groups": {
+        "all": {
+          "profile_l2_mean": 0.008361687883734703,
+          "profile_l2_max": 0.008362135849893093,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.3497893214225769,
+          "without_global_profile": {
+            "nodes": 890,
+            "competitive_nodes": 890,
+            "attention_tv_mean": 1.2285413797386013e-09,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 8.57882723193093e-11,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 3.9114816274832265e-08
+          },
+          "without_any_structure_bias": {
+            "nodes": 890,
+            "competitive_nodes": 890,
+            "attention_tv_mean": 8.559901516491664e-07,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 3.176267682647449e-06,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 6.148633246993995e-08
+          }
+        },
+        "train": {
+          "profile_l2_mean": 0.00836169347167015,
+          "profile_l2_max": 0.008362130261957645,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.34887292981147766,
+          "without_global_profile": {
+            "nodes": 427,
+            "competitive_nodes": 427,
+            "attention_tv_mean": 1.2311873742731905e-09,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 8.619402414034028e-11,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 3.778072610316485e-08
+          },
+          "without_any_structure_bias": {
+            "nodes": 427,
+            "competitive_nodes": 427,
+            "attention_tv_mean": 8.300208946820931e-07,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 3.1521569781034486e-06,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 6.366974503180245e-08
+          }
+        },
+        "validation": {
+          "profile_l2_mean": 0.008361686952412128,
+          "profile_l2_max": 0.008362135849893093,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.351096510887146,
+          "without_global_profile": {
+            "nodes": 285,
+            "competitive_nodes": 285,
+            "attention_tv_mean": 1.6815376868706267e-09,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 8.359571368465879e-11,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 4.1918340798474674e-08
+          },
+          "without_any_structure_bias": {
+            "nodes": 285,
+            "competitive_nodes": 285,
+            "attention_tv_mean": 8.610927011432068e-07,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 3.1273123113351176e-06,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 6.01274976474997e-08
+          }
+        },
+        "test": {
+          "profile_l2_mean": 0.008361674845218658,
+          "profile_l2_max": 0.008362085558474064,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.3498946726322174,
+          "without_global_profile": {
+            "nodes": 178,
+            "competitive_nodes": 178,
+            "attention_tv_mean": 4.968906952562691e-10,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 8.827705927361151e-11,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 3.782634649951433e-08
+          },
+          "without_any_structure_bias": {
+            "nodes": 178,
+            "competitive_nodes": 178,
+            "attention_tv_mean": 9.101174214265484e-07,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 3.307619408587925e-06,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 5.842427341917755e-08
+          }
+        }
+      }
+    },
+    {
+      "split": 9,
+      "seed": 51,
+      "best_epoch": 191,
+      "structure_scale": 0.8168043494224548,
+      "original": {
+        "accuracy": 0.4438202381134033,
+        "macro_f1": 0.39225268363952637,
+        "prediction_counts": [
+          61,
+          3,
+          50,
+          50,
+          14
+        ]
+      },
+      "without_global_profile": {
+        "accuracy": 0.4438202381134033,
+        "macro_f1": 0.39225268363952637,
+        "prediction_counts": [
+          61,
+          3,
+          50,
+          50,
+          14
+        ]
+      },
+      "without_any_structure_bias": {
+        "accuracy": 0.4438202381134033,
+        "macro_f1": 0.39225268363952637,
+        "prediction_counts": [
+          61,
+          3,
+          50,
+          50,
+          14
+        ]
+      },
+      "groups": {
+        "all": {
+          "profile_l2_mean": 0.06766701489686966,
+          "profile_l2_max": 0.06847430765628815,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.449719101190567,
+          "without_global_profile": {
+            "nodes": 890,
+            "competitive_nodes": 890,
+            "attention_tv_mean": 1.9065021206188248e-07,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 5.097497250972083e-07,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 3.909650203581805e-08
+          },
+          "without_any_structure_bias": {
+            "nodes": 890,
+            "competitive_nodes": 890,
+            "attention_tv_mean": 0.0019870710093528032,
+            "attention_top1_change_rate": 0.008988764137029648,
+            "centered_bias_difference_abs_mean": 0.006322788540273905,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 2.9491802706616e-05
+          }
+        },
+        "train": {
+          "profile_l2_mean": 0.0676455944776535,
+          "profile_l2_max": 0.06847430765628815,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.4469408392906189,
+          "without_global_profile": {
+            "nodes": 427,
+            "competitive_nodes": 427,
+            "attention_tv_mean": 1.8947616808873136e-07,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 5.086230885353871e-07,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 3.93816392829649e-08
+          },
+          "without_any_structure_bias": {
+            "nodes": 427,
+            "competitive_nodes": 427,
+            "attention_tv_mean": 0.001978170359507203,
+            "attention_top1_change_rate": 0.009367681108415127,
+            "centered_bias_difference_abs_mean": 0.006300600711256266,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 2.914602737291716e-05
+          }
+        },
+        "validation": {
+          "profile_l2_mean": 0.06768730282783508,
+          "profile_l2_max": 0.06846343725919724,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.45164474844932556,
+          "without_global_profile": {
+            "nodes": 285,
+            "competitive_nodes": 285,
+            "attention_tv_mean": 1.9144472673815471e-07,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 5.100702651361644e-07,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 4.130039954475251e-08
+          },
+          "without_any_structure_bias": {
+            "nodes": 285,
+            "competitive_nodes": 285,
+            "attention_tv_mean": 0.0020017498172819614,
+            "attention_top1_change_rate": 0.003508772002533078,
+            "centered_bias_difference_abs_mean": 0.0062845912761986256,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 2.9610835554194637e-05
+          }
+        },
+        "test": {
+          "profile_l2_mean": 0.06768593192100525,
+          "profile_l2_max": 0.06846628338098526,
+          "profile_zero_node_rate": 0.0,
+          "profile_zero_coordinate_rate": 0.4533005654811859,
+          "without_global_profile": {
+            "nodes": 178,
+            "competitive_nodes": 178,
+            "attention_tv_mean": 1.9219450564378349e-07,
+            "attention_top1_change_rate": 0.0,
+            "centered_bias_difference_abs_mean": 5.118782269164512e-07,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 3.488378652605206e-08
+          },
+          "without_any_structure_bias": {
+            "nodes": 178,
+            "competitive_nodes": 178,
+            "attention_tv_mean": 0.001984919421374798,
+            "attention_top1_change_rate": 0.016853932291269302,
+            "centered_bias_difference_abs_mean": 0.006434329319745302,
+            "prediction_change_rate": 0.0,
+            "prediction_changes": 0,
+            "logit_difference_abs_mean": 3.0130693630781025e-05
+          }
+        }
+      }
+    }
+  ]
+}
