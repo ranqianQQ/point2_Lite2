@@ -7,7 +7,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from config import Config
+from config import Config, ORBIT_ENCODINGS
 from .orbits import NUM_RELATIONS, GraphOperators
 
 
@@ -76,12 +76,57 @@ class GraphLayer(nn.Module):
         return self.fusion(hops), hops[0]
 
 
+class RelationInteraction(nn.Module):
+    """Exchange difference messages among a node's distinct active relations."""
+
+    def __init__(self, width: int):
+        super().__init__()
+        self.query = nn.Linear(width, width, bias=False)
+        self.key = nn.Linear(width, width, bias=False)
+        self.value = nn.Linear(width, width, bias=False)
+        self.output = nn.Linear(width, width, bias=False)
+        nn.init.zeros_(self.output.weight)
+
+    def forward(self, values: torch.Tensor, active: torch.Tensor,
+                role: torch.Tensor) -> torch.Tensor:
+        tokens = values.transpose(0, 1)
+        valid = active.transpose(0, 1)
+        identity = role.squeeze(1).unsqueeze(0)
+        query = self.query(tokens + identity)
+        key = self.key(tokens + identity)
+        projected = self.value(tokens)
+        scores = torch.matmul(query, key.transpose(-1, -2)) / math.sqrt(tokens.size(-1))
+        nonself = ~torch.eye(tokens.size(1), dtype=torch.bool, device=tokens.device)
+        allowed = valid.unsqueeze(-1) & valid.unsqueeze(-2) & nonself
+        scores = scores.masked_fill(~allowed, torch.finfo(scores.dtype).min)
+        weights = scores.softmax(dim=-1) * allowed
+        # Linearity gives sum_s A_rs W(V_s - V_r) = sum_s A_rs W V_s - W V_r.
+        # Empty rows must subtract nothing, including isolated relations.
+        has_other = allowed.any(dim=-1, keepdim=True)
+        difference = torch.matmul(weights, projected) - projected * has_other
+        return (tokens + self.output(difference)).transpose(0, 1)
+
+
+class BackboneRoute(nn.Module):
+    """Same zero-hop router as RouteAttention, with no structural residual."""
+
+    def __init__(self, hidden_dim: int):
+        super().__init__()
+        self.router = nn.Linear(3 * hidden_dim, 1)
+        nn.init.zeros_(self.router.weight)
+        nn.init.constant_(self.router.bias, -3.0)
+
+    def forward(self, hidden, own, zero, graph):
+        fraction = self.router(torch.cat((zero, hidden, hidden - zero), dim=1)).sigmoid()
+        return torch.lerp(hidden, zero, fraction)
+
+
 class RouteAttention(nn.Module):
     """Route between fused and zero-hop features, then add gated orbit messages."""
 
     def __init__(self, hidden_dim: int, width: int, structure_encoding: str = "stats"):
         super().__init__()
-        if structure_encoding not in ("none", "stats", "stats-film", "profile", "profile-linear", "profile-noglobal"):
+        if structure_encoding not in ORBIT_ENCODINGS:
             raise ValueError(f"Unknown structure encoding: {structure_encoding}")
         self.structure_encoding = structure_encoding
         self.project = nn.Linear(hidden_dim, width, bias=False)
@@ -100,7 +145,7 @@ class RouteAttention(nn.Module):
         nn.init.constant_(self.router.bias, -3.0)
         # Shared across nodes and relations; zero output starts from the baseline.
         self.structure_score = None
-        if structure_encoding in ("stats", "stats-film"):
+        if structure_encoding in ("stats", "stats-film", "stats-irfi"):
             self.structure_score = nn.Sequential(nn.Linear(4, width), nn.ReLU(), nn.Linear(width, 1))
             nn.init.zeros_(self.structure_score[-1].weight)
             nn.init.zeros_(self.structure_score[-1].bias)
@@ -119,6 +164,8 @@ class RouteAttention(nn.Module):
             self.structure_film = nn.Linear(4, 2 * width)
             nn.init.zeros_(self.structure_film.weight)
             nn.init.zeros_(self.structure_film.bias)
+        # Created after Stats to preserve all original seeded parameters.
+        self.relation_interaction = RelationInteraction(width) if structure_encoding == "stats-irfi" else None
 
     def propagate(self, x: torch.Tensor, graph: GraphOperators) -> torch.Tensor:
         # Restore the relation-major layout after multiplying only nonempty rows.
@@ -143,6 +190,8 @@ class RouteAttention(nn.Module):
                 raise ValueError("Relation structure statistics are required for stats-film encoding")
             delta_gamma, delta_beta = self.structure_film(graph.structure_stats).chunk(2, dim=-1)
             values = F.gelu(messages * (self.gamma + delta_gamma) + self.beta + delta_beta)
+        if self.relation_interaction is not None:
+            values = self.relation_interaction(values, active, self.role)
         keys = F.normalize(self.key(values) + self.role, dim=-1, eps=1e-6)
         scores = self.prior + self.scale * (query.unsqueeze(0) * keys).sum(-1)
         content_scores = scores if return_diagnostics else None

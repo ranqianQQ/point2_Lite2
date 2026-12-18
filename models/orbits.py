@@ -17,17 +17,26 @@ NUM_RELATIONS = len(DIRECT) + len(INDIRECT)
 @dataclass(frozen=True)
 class GraphOperators:
     adjacency: torch.Tensor
-    orbits: Union[torch.Tensor, torch.nn.Module]
-    active: torch.Tensor
-    positions: torch.Tensor
+    orbits: Union[torch.Tensor, torch.nn.Module, None] = None
+    active: torch.Tensor | None = None
+    positions: torch.Tensor | None = None
     input_hops: tuple[torch.Tensor, ...] = ()
     structure_stats: torch.Tensor | None = None
+    extensions: torch.nn.Module | None = None
+    mark_table: tuple[torch.Tensor, torch.Tensor] | None = None
+    peer_features: torch.Tensor | None = None
 
     def to(self, device: torch.device) -> "GraphOperators":
-        return GraphOperators(self.adjacency.to(device), self.orbits.to(device),
-                              self.active.to(device), self.positions.to(device),
-                              tuple(x.to(device) for x in self.input_hops),
-                              None if self.structure_stats is None else self.structure_stats.to(device))
+        def move(x):
+            return None if x is None else x.to(device)
+
+        return GraphOperators(
+            adjacency=move(self.adjacency), orbits=move(self.orbits), active=move(self.active),
+            positions=move(self.positions), input_hops=tuple(map(move, self.input_hops)),
+            structure_stats=move(self.structure_stats), extensions=move(self.extensions),
+            mark_table=None if self.mark_table is None else tuple(map(move, self.mark_table)),
+            peer_features=move(self.peer_features),
+        )
 
 
 def orbit_counts(a: sp.csr_matrix):
@@ -152,7 +161,7 @@ def pack_structure_stats(rows) -> torch.Tensor:
 
 
 def build_operators(edges: np.ndarray, num_nodes: int, name: str = "", *,
-                    structure_stats: bool = False) -> GraphOperators:
+                    structure_stats: bool = False, branch: str = "orbits") -> GraphOperators:
     """Pack nonempty rows in relation order so all orbits share one multiplication."""
     a = sp.csr_matrix((np.ones(len(edges), dtype=np.int64), edges.T),
                       shape=(num_nodes, num_nodes))
@@ -165,6 +174,17 @@ def build_operators(edges: np.ndarray, num_nodes: int, name: str = "", *,
     i, j = adjacency.indices()
     inv = torch.bincount(i, minlength=num_nodes).float().pow(-0.5)
     adjacency = torch.sparse_coo_tensor(adjacency.indices(), inv[i] * inv[j], a.shape).coalesce()
+    if branch == "backbone":
+        return GraphOperators(adjacency)
+    if branch in ("edge", "table"):
+        from .extensions import EdgeExtensions
+        bank = EdgeExtensions(a)
+        if branch == "table":
+            from .role_tables import role_tables
+            return GraphOperators(adjacency, mark_table=role_tables(bank))
+        return GraphOperators(adjacency, extensions=bank)
+    if branch != "orbits":
+        raise ValueError(f"Unknown structure branch: {branch}")
 
     if name in ("photo", "blogcatalog"):
         from .orbit_factored import FactoredOrbitBank

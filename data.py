@@ -8,7 +8,7 @@ import scipy.sparse as sp
 import torch
 from torch.nn import functional as F
 
-from config import CONFIGS, ROOT
+from config import CONFIGS, EDGE_ENCODINGS, ROOT, STRUCTURE_ENCODINGS, TABLE_ENCODINGS
 from models.orbits import GraphOperators, build_operators
 
 
@@ -77,11 +77,22 @@ def load_dataset(name: str, root: Path = ROOT / "data", *, device="cpu",
         features = F.normalize(features, p=2, dim=1)
 
     masks = load_masks(name, root, len(labels))
-    features = features.to(device)
-    if structure_encoding not in ("none", "stats", "stats-film", "profile", "profile-linear", "profile-noglobal"):
+    if structure_encoding not in STRUCTURE_ENCODINGS:
         raise ValueError(f"Unknown structure encoding: {structure_encoding}")
-    ops = build_operators(edges, len(labels), name,
-                          structure_stats=structure_encoding != "none").to(device)
+    if structure_encoding in EDGE_ENCODINGS or structure_encoding == "peers":
+        branch = "edge"
+    elif structure_encoding in TABLE_ENCODINGS:
+        branch = "table"
+    else:
+        branch = "backbone" if structure_encoding == "backbone" else "orbits"
+    use_stats = branch == "orbits" and structure_encoding != "none"
+    ops = build_operators(edges, len(labels), name, branch=branch, structure_stats=use_stats)
+    if structure_encoding == "peers":
+        from models.peers import peer_features
+        remote = peer_features(ops.extensions, features)
+        ops = replace(ops, extensions=None, peer_features=remote)
+    ops = ops.to(device)
+    features = features.to(device)
     if config.cache_hops:
         hops = [features]
         for _ in range(config.hops):

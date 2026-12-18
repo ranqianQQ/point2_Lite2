@@ -7,6 +7,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 EPOCHS = 2000
 DEFAULT_DATASETS = ("chameleon", "roman-empire", "squirrel", "actor")
+ORBIT_ENCODINGS = ("none", "stats", "stats-film", "stats-irfi", "profile",
+                   "profile-linear", "profile-noglobal")
+EDGE_ENCODINGS = ("edge-marginal", "edge-triples", "edge-joint")
+TABLE_ENCODINGS = ("table-1", "table-2", "table-3")
+STRUCTURE_ENCODINGS = ORBIT_ENCODINGS + ("backbone", "peers") + EDGE_ENCODINGS + TABLE_ENCODINGS
 
 
 @dataclass(frozen=True)

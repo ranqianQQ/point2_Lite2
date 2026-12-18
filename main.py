@@ -14,14 +14,17 @@ from time import perf_counter
 import torch
 from torch.nn import functional as F
 
-from config import CONFIGS, DEFAULT_DATASETS, EPOCHS, ROOT
+from config import CONFIGS, DEFAULT_DATASETS, EPOCHS, ROOT, STRUCTURE_ENCODINGS
 from data import load_dataset
 from models import RouteQK
 
 
+INTERVENTIONS = {"edge-joint": ("edge-triples", "edge-marginal"), "table-3": ("table-2", "table-1")}
+
+
 @lru_cache(maxsize=1)
 def prepare_graph(name, device, structure_encoding):
-    """Reuse the same 27 orbit operators across splits within each worker."""
+    """Reuse the selected graph operators across splits within each worker."""
     torch.set_num_threads(1)
     started = perf_counter()
     data = load_dataset(name, device=device, structure_encoding=structure_encoding)
@@ -44,7 +47,35 @@ def profile_gradient_norms(model):
     return norms
 
 
-def train_split(name, device, max_epochs, structure_encoding, split, checkpoint_dir=None):
+@torch.no_grad()
+def pairing_interventions(model, data, test):
+    """Keep the fitted parameters fixed and reduce the available joint information."""
+    route = model.attention
+    original = route.structure_encoding
+    if original not in INTERVENTIONS or model.training:
+        raise ValueError("Interventions require edge-joint or table-3 in eval mode")
+    labels = data.labels[test]
+    full = model(data.features, data.operators)[test]
+    predictions = full.argmax(1)
+    result = {}
+    try:
+        for mode in INTERVENTIONS[original]:
+            route.structure_encoding = mode
+            altered = model(data.features, data.operators)[test]
+            pred = altered.argmax(1)
+            distance = (altered.softmax(1) - full.softmax(1)).abs().sum(1) / 2
+            result[mode] = dict(test_accuracy=(pred == labels).float().mean().item(),
+                                test_macro_f1=macro_f1(pred, labels, data.num_classes),
+                                mean_probability_tv=distance.mean().item(),
+                                changed_predictions=(pred != predictions).sum().item(),
+                                test_size=labels.numel())
+    finally:
+        route.structure_encoding = original
+    return result
+
+
+def train_split(name, device, max_epochs, structure_encoding, split, checkpoint_dir=None,
+                interventions=False):
     cfg = CONFIGS[name]
     data = prepare_graph(name, device, structure_encoding)
     x, y = data.features, data.labels
@@ -79,7 +110,7 @@ def train_split(name, device, max_epochs, structure_encoding, split, checkpoint_
             score = (pred[val] == y[val]).float().mean().item()
         if score > best_val:
             best_val, best_epoch, best_pred = score, epoch, pred
-            if checkpoint_dir is not None:
+            if checkpoint_dir is not None or interventions:
                 best_state = {key: value.detach().cpu().clone() for key, value in model.state_dict().items()}
                 if structure_encoding.startswith("profile"):
                     best_gradients = profile_gradient_norms(model)
@@ -97,6 +128,9 @@ def train_split(name, device, max_epochs, structure_encoding, split, checkpoint_
                 test_accuracy=(prediction == y[test]).float().mean().item(),
                 test_macro_f1=macro_f1(prediction, y[test], classes),
                 test_prediction_counts=torch.bincount(prediction, minlength=classes).tolist())
+    if interventions:
+        model.load_state_dict(best_state)
+        record["interventions"] = pairing_interventions(model, data, test)
     if checkpoint_dir is not None:
         path = checkpoint_dir / f"{name}_split{split}.pt"
         torch.save(dict(model_state_dict=best_state, split=split, seed=seed,
@@ -118,21 +152,24 @@ def train_split(name, device, max_epochs, structure_encoding, split, checkpoint_
 def run(name, args, output, map_splits):
     records = []
     result = dict(dataset=name, config=asdict(CONFIGS[name]), max_epochs=args.max_epochs,
+                  device=args.device, torch_version=torch.__version__, splits=args.splits,
                   structure_encoding=args.structure_encoding, records=records)
     path = output / f"{name}.json"
     fit = partial(train_split, name, args.device, args.max_epochs, args.structure_encoding,
-                  checkpoint_dir=output)
+                  checkpoint_dir=None if args.no_checkpoints else output,
+                  interventions=args.interventions)
     print(f"Training {name}", flush=True)
-    for row in map_splits(fit, range(10)):
+    for row in map_splits(fit, args.splits):
         records.append(row)
         temp = path.with_suffix(".tmp")
         temp.write_text(json.dumps(result, indent=2, allow_nan=False), encoding="utf-8")
         temp.replace(path)
-        print(f"{name} [{len(records)}/10] Acc {row['test_accuracy']:.2%}  "
+        print(f"{name} [{len(records)}/{len(args.splits)}] Acc {row['test_accuracy']:.2%}  "
               f"Macro-F1 {row['test_macro_f1']:.2%}  Epoch {row['best_epoch']}", flush=True)
     for metric in ("test_accuracy", "test_macro_f1"):
         values = [100 * r[metric] for r in records]
-        print(f"{name} {metric} (%)  {mean(values):.2f} ± {stdev(values):.2f}", flush=True)
+        spread = f" ± {stdev(values):.2f}" if len(values) > 1 else ""
+        print(f"{name} {metric} (%)  {mean(values):.2f}{spread}", flush=True)
 
 
 def main():
@@ -141,13 +178,22 @@ def main():
     parser.add_argument("--device", default="cuda:0" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--max-epochs", type=int, default=EPOCHS)
     parser.add_argument("--workers", type=int, default=1, help="Concurrent splits per dataset")
-    parser.add_argument("--structure-encoding", choices=("none", "stats", "stats-film", "profile", "profile-linear", "profile-noglobal"), default="stats",
-                        help="Use the baseline, relation statistics, statistics with FiLM, or cross-relation profile")
+    parser.add_argument("--structure-encoding", choices=STRUCTURE_ENCODINGS, default="stats",
+                        help="backbone disables structure entirely. none keeps the 27 orbit messages.")
+    parser.add_argument("--splits", type=int, nargs="+", choices=range(10), default=list(range(10)))
+    parser.add_argument("--no-checkpoints", action="store_true", help="Save metrics only")
+    parser.add_argument("--interventions", action="store_true",
+                        help="Evaluate weaker interaction models at fixed weights after selection")
     args = parser.parse_args()
+    if args.interventions and args.structure_encoding not in INTERVENTIONS:
+        parser.error("--interventions requires edge-joint or table-3")
+    if len(set(args.splits)) != len(args.splits):
+        parser.error("Split indices must be unique")
     if args.max_epochs < 1 or not 1 <= args.workers <= 10:
         parser.error("Use positive epochs and 1 to 10 workers")
     output = ROOT / "exp_results" / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     output.mkdir(parents=True)
+    print(f"Writing results to {output}", flush=True)
     for name in dict.fromkeys(args.datasets):
         if args.workers == 1:
             run(name, args, output, map)

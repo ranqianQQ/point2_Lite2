@@ -1,0 +1,390 @@
+{
+  "dataset": "actor",
+  "config": {
+    "graph_file": "actor/raw",
+    "hidden_dim": 512,
+    "orbit_dim": 32,
+    "depth": 1,
+    "learning_rate": 0.0005,
+    "orbit_lr_multiplier": 0.5,
+    "weight_decay": 0.0,
+    "patience": 100,
+    "input_dropout": 0.1,
+    "hidden_dropout": 0.8,
+    "classifier_dropout": 0.9,
+    "pre_project": false,
+    "normalization": "layer",
+    "relu": true,
+    "normalize_features": false,
+    "hops": 1,
+    "cache_hops": false
+  },
+  "max_epochs": 2000,
+  "device": "cuda:0",
+  "torch_version": "1.12.0+cu113",
+  "splits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "structure_encoding": "table-3",
+  "records": [
+    {
+      "split": 0,
+      "seed": 42,
+      "epochs": 130,
+      "best_epoch": 30,
+      "training_seconds": 40.145920399999966,
+      "parameters": 1799086,
+      "split_hash": "81701da1656303b0a3ce80eceb092eae57ca49bfd1514592459b8742e0fa327b",
+      "best_val_accuracy": 0.3881579041481018,
+      "test_accuracy": 0.3842105567455292,
+      "test_macro_f1": 0.35659587383270264,
+      "test_prediction_counts": [
+        73,
+        325,
+        393,
+        334,
+        395
+      ],
+      "interventions": {
+        "table-2": {
+          "test_accuracy": 0.38026317954063416,
+          "test_macro_f1": 0.3508540689945221,
+          "mean_probability_tv": 0.004776054993271828,
+          "changed_predictions": 54,
+          "test_size": 1520
+        },
+        "table-1": {
+          "test_accuracy": 0.39144739508628845,
+          "test_macro_f1": 0.360294908285141,
+          "mean_probability_tv": 0.011056847870349884,
+          "changed_predictions": 122,
+          "test_size": 1520
+        }
+      }
+    },
+    {
+      "split": 1,
+      "seed": 43,
+      "epochs": 122,
+      "best_epoch": 22,
+      "training_seconds": 32.814600799999994,
+      "parameters": 1799086,
+      "split_hash": "b5f679fd53e82f78c93e053e6bd0905831ca0c2c305855b1c5f72a6a1969d109",
+      "best_val_accuracy": 0.36266449093818665,
+      "test_accuracy": 0.366447389125824,
+      "test_macro_f1": 0.3084559142589569,
+      "test_prediction_counts": [
+        26,
+        182,
+        407,
+        420,
+        485
+      ],
+      "interventions": {
+        "table-2": {
+          "test_accuracy": 0.36513158679008484,
+          "test_macro_f1": 0.3070913553237915,
+          "mean_probability_tv": 0.0016072674188762903,
+          "changed_predictions": 16,
+          "test_size": 1520
+        },
+        "table-1": {
+          "test_accuracy": 0.3618421256542206,
+          "test_macro_f1": 0.3050336539745331,
+          "mean_probability_tv": 0.003173135919496417,
+          "changed_predictions": 28,
+          "test_size": 1520
+        }
+      }
+    },
+    {
+      "split": 2,
+      "seed": 44,
+      "epochs": 144,
+      "best_epoch": 44,
+      "training_seconds": 29.476372800000036,
+      "parameters": 1799086,
+      "split_hash": "20a17014fe71268c1c4c184711d50b2ef0c63214108581482937e5209b36788c",
+      "best_val_accuracy": 0.39021381735801697,
+      "test_accuracy": 0.3855263292789459,
+      "test_macro_f1": 0.35640066862106323,
+      "test_prediction_counts": [
+        95,
+        245,
+        421,
+        322,
+        437
+      ],
+      "interventions": {
+        "table-2": {
+          "test_accuracy": 0.38684213161468506,
+          "test_macro_f1": 0.35958489775657654,
+          "mean_probability_tv": 0.00422075018286705,
+          "changed_predictions": 25,
+          "test_size": 1520
+        },
+        "table-1": {
+          "test_accuracy": 0.38486844301223755,
+          "test_macro_f1": 0.35903990268707275,
+          "mean_probability_tv": 0.009333264082670212,
+          "changed_predictions": 48,
+          "test_size": 1520
+        }
+      }
+    },
+    {
+      "split": 3,
+      "seed": 45,
+      "epochs": 135,
+      "best_epoch": 35,
+      "training_seconds": 28.868761000000006,
+      "parameters": 1799086,
+      "split_hash": "78c8c378ea33736a835dbbf880219a34d816eed40784a7f754ccc4b67163a86a",
+      "best_val_accuracy": 0.38075658679008484,
+      "test_accuracy": 0.3572368621826172,
+      "test_macro_f1": 0.32996588945388794,
+      "test_prediction_counts": [
+        86,
+        272,
+        450,
+        329,
+        383
+      ],
+      "interventions": {
+        "table-2": {
+          "test_accuracy": 0.35855263471603394,
+          "test_macro_f1": 0.33267462253570557,
+          "mean_probability_tv": 0.004531181417405605,
+          "changed_predictions": 22,
+          "test_size": 1520
+        },
+        "table-1": {
+          "test_accuracy": 0.3592105507850647,
+          "test_macro_f1": 0.3360404074192047,
+          "mean_probability_tv": 0.013617207296192646,
+          "changed_predictions": 75,
+          "test_size": 1520
+        }
+      }
+    },
+    {
+      "split": 4,
+      "seed": 46,
+      "epochs": 132,
+      "best_epoch": 32,
+      "training_seconds": 28.007675699999993,
+      "parameters": 1799086,
+      "split_hash": "0dcd61cc68b45bfd5ce49b829fe129497fdbbdad1d6c2fd98b0318240d668ffc",
+      "best_val_accuracy": 0.3955592215061188,
+      "test_accuracy": 0.37565791606903076,
+      "test_macro_f1": 0.35778865218162537,
+      "test_prediction_counts": [
+        138,
+        235,
+        367,
+        373,
+        407
+      ],
+      "interventions": {
+        "table-2": {
+          "test_accuracy": 0.3769736886024475,
+          "test_macro_f1": 0.3600044846534729,
+          "mean_probability_tv": 0.0024579500313848257,
+          "changed_predictions": 18,
+          "test_size": 1520
+        },
+        "table-1": {
+          "test_accuracy": 0.36907896399497986,
+          "test_macro_f1": 0.3514710068702698,
+          "mean_probability_tv": 0.00533573143184185,
+          "changed_predictions": 52,
+          "test_size": 1520
+        }
+      }
+    },
+    {
+      "split": 5,
+      "seed": 47,
+      "epochs": 151,
+      "best_epoch": 51,
+      "training_seconds": 32.003773100000046,
+      "parameters": 1799086,
+      "split_hash": "b544fb2279d1aa17f3ce3ce4a42add256f805074712cd2152a37ce1cd5c9b6ee",
+      "best_val_accuracy": 0.38856908679008484,
+      "test_accuracy": 0.366447389125824,
+      "test_macro_f1": 0.3492259085178375,
+      "test_prediction_counts": [
+        128,
+        281,
+        342,
+        351,
+        418
+      ],
+      "interventions": {
+        "table-2": {
+          "test_accuracy": 0.3730263411998749,
+          "test_macro_f1": 0.3545835018157959,
+          "mean_probability_tv": 0.007531710900366306,
+          "changed_predictions": 30,
+          "test_size": 1520
+        },
+        "table-1": {
+          "test_accuracy": 0.3684210777282715,
+          "test_macro_f1": 0.34239462018013,
+          "mean_probability_tv": 0.022454865276813507,
+          "changed_predictions": 91,
+          "test_size": 1520
+        }
+      }
+    },
+    {
+      "split": 6,
+      "seed": 48,
+      "epochs": 141,
+      "best_epoch": 41,
+      "training_seconds": 30.00269449999996,
+      "parameters": 1799086,
+      "split_hash": "a3be404e9f405a659c59c875f3726bb67d33b52822103c9605b00841925ecec0",
+      "best_val_accuracy": 0.3881579041481018,
+      "test_accuracy": 0.370394766330719,
+      "test_macro_f1": 0.34233251214027405,
+      "test_prediction_counts": [
+        127,
+        272,
+        322,
+        366,
+        433
+      ],
+      "interventions": {
+        "table-2": {
+          "test_accuracy": 0.3638158142566681,
+          "test_macro_f1": 0.33425039052963257,
+          "mean_probability_tv": 0.005335824564099312,
+          "changed_predictions": 27,
+          "test_size": 1520
+        },
+        "table-1": {
+          "test_accuracy": 0.3657895028591156,
+          "test_macro_f1": 0.3374803066253662,
+          "mean_probability_tv": 0.013485757634043694,
+          "changed_predictions": 73,
+          "test_size": 1520
+        }
+      }
+    },
+    {
+      "split": 7,
+      "seed": 49,
+      "epochs": 127,
+      "best_epoch": 27,
+      "training_seconds": 26.95971439999994,
+      "parameters": 1799086,
+      "split_hash": "c0e390237d4f2ddb960701f38fde44329f92ce0b676ff556fac3d19b8ece1bee",
+      "best_val_accuracy": 0.39391449093818665,
+      "test_accuracy": 0.3657895028591156,
+      "test_macro_f1": 0.32846471667289734,
+      "test_prediction_counts": [
+        41,
+        354,
+        253,
+        469,
+        403
+      ],
+      "interventions": {
+        "table-2": {
+          "test_accuracy": 0.366447389125824,
+          "test_macro_f1": 0.32867875695228577,
+          "mean_probability_tv": 0.0023183044977486134,
+          "changed_predictions": 14,
+          "test_size": 1520
+        },
+        "table-1": {
+          "test_accuracy": 0.37171053886413574,
+          "test_macro_f1": 0.33230772614479065,
+          "mean_probability_tv": 0.007554946001619101,
+          "changed_predictions": 60,
+          "test_size": 1520
+        }
+      }
+    },
+    {
+      "split": 8,
+      "seed": 50,
+      "epochs": 131,
+      "best_epoch": 31,
+      "training_seconds": 27.88820529999998,
+      "parameters": 1799086,
+      "split_hash": "13f934ccc393fe88e1b4613a586a7baba67e7e1a68e43790b02185448efb8db7",
+      "best_val_accuracy": 0.3828125,
+      "test_accuracy": 0.36907896399497986,
+      "test_macro_f1": 0.33814847469329834,
+      "test_prediction_counts": [
+        70,
+        314,
+        310,
+        399,
+        427
+      ],
+      "interventions": {
+        "table-2": {
+          "test_accuracy": 0.366447389125824,
+          "test_macro_f1": 0.3345598876476288,
+          "mean_probability_tv": 0.003128480166196823,
+          "changed_predictions": 15,
+          "test_size": 1520
+        },
+        "table-1": {
+          "test_accuracy": 0.3677631616592407,
+          "test_macro_f1": 0.3349021375179291,
+          "mean_probability_tv": 0.006961768958717585,
+          "changed_predictions": 35,
+          "test_size": 1520
+        }
+      }
+    },
+    {
+      "split": 9,
+      "seed": 51,
+      "epochs": 136,
+      "best_epoch": 36,
+      "training_seconds": 29.192487099999994,
+      "parameters": 1799086,
+      "split_hash": "cc82ebeb42606dda6b4089f38819876d1d5153bd7a0d8538a6585d9e76daf0b4",
+      "best_val_accuracy": 0.38445723056793213,
+      "test_accuracy": 0.3907894790172577,
+      "test_macro_f1": 0.36668524146080017,
+      "test_prediction_counts": [
+        127,
+        145,
+        454,
+        364,
+        430
+      ],
+      "interventions": {
+        "table-2": {
+          "test_accuracy": 0.3901315927505493,
+          "test_macro_f1": 0.3690388798713684,
+          "mean_probability_tv": 0.004658062942326069,
+          "changed_predictions": 37,
+          "test_size": 1520
+        },
+        "table-1": {
+          "test_accuracy": 0.3927631676197052,
+          "test_macro_f1": 0.37206950783729553,
+          "mean_probability_tv": 0.009984035976231098,
+          "changed_predictions": 80,
+          "test_size": 1520
+        }
+      }
+    }
+  ]
+}
